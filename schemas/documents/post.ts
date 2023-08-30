@@ -1,0 +1,89 @@
+import { PlayIcon } from "@sanity/icons";
+
+export const post = {
+  name: "post",
+  title: "Projects",
+  type: "document",
+  icon: PlayIcon,
+  fields: [
+    {
+      name: "title",
+      title: "Title",
+      type: "string",
+      validation: (Rule) => Rule.required(),
+    },
+    {
+      name: "slug",
+      title: "Slug",
+      type: "slug",
+      options: {
+        source: "title",
+        maxLength: 96,
+      },
+      validation: (Rule) => Rule.required(),
+    },
+    {
+      name: "content",
+      title: "Content",
+      type: "array",
+      of: [{ type: "block" }],
+    },
+    {
+      name: "excerpt",
+      title: "Excerpt",
+      type: "string",
+    },
+    {
+      name: "coverImage",
+      title: "Cover Image",
+      type: "image",
+      options: {
+        hotspot: true,
+      },
+    },
+    {
+      name: "youtube_url",
+      title: "Youtube URL",
+      type: "string",
+    },
+    {
+      name: "gallery",
+      title: "Gallerie simple d'images",
+      type: "gallery",
+      to: [{ type: "gallery" }],
+    },
+    {
+      name: "date",
+      title: "Date",
+      type: "datetime",
+    },
+    {
+      name: "year",
+      title: "Year",
+      type: "string",
+    },
+    {
+      name: "director",
+      title: "Director",
+      type: "reference",
+      to: [{ type: "director" }],
+    },
+    {
+      name: "post_categories",
+      title: "Projects categories",
+      type: "reference",
+      to: [{ type: "post_categories" }],
+    },
+  ],
+  preview: {
+    select: {
+      title: "title",
+      author: "author.name",
+      media: "coverImage",
+    },
+    prepare(selection) {
+      const { author } = selection;
+      return { ...selection, subtitle: author && `by ${author}` };
+    },
+  },
+};

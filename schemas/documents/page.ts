@@ -1,0 +1,61 @@
+export const page = {
+  name: "page",
+  title: "Page",
+  type: "document",
+  fields: [
+    {
+      name: "title",
+      title: "Title",
+      type: "string",
+    },
+    {
+      name: "slug",
+      title: "Slug",
+      type: "slug",
+      options: {
+        source: "title",
+      },
+    },
+    {
+      name: "mainImage",
+      title: "Main image",
+      type: "image",
+      options: {
+        hotspot: true,
+      },
+    },
+    {
+      title: "Do you want to display posts?",
+      name: "posts_boolean",
+      type: "boolean",
+      initialValue: false
+    },
+    {
+      title: "Posts to display",
+      name: "mainNav",
+      description: "Select posts for the top menu",
+      type: "array",
+      of: [{ type: "reference", to: [{ type: "post" }] }],
+      hidden: ({ document }) => !document?.posts_boolean,
+    },
+    {
+      title: "Do you to pick experiences from 'CV'?",
+      name: "experiences_boolean",
+      type: "boolean",
+      initialValue: false
+    },
+    {
+      title: "CV",
+      name: "cv",
+      type: "array",
+      of: [{ type: "reference", to: [{ type: "cv" }] }],
+      hidden: ({ document }) => !document?.experiences_boolean,
+    },
+  ],
+  preview: {
+    select: {
+      title: "title",
+      media: "mainImage",
+    },
+  },
+};
