@@ -47,6 +47,7 @@ export const getStaticProps = async (ctx) => {
     props: {
       menu,
       settings,
+      draftMode,
       token: draftMode ? readToken : '',
     },
   }
