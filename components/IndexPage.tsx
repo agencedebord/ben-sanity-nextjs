@@ -13,10 +13,11 @@ export interface IndexPageProps {
   loading?: boolean
   posts: Post[]
   settings: Settings
+  menu: any
 }
 
 export default function IndexPage(props: IndexPageProps) {
-  const { preview, loading, posts, settings } = props
+  const { preview, loading, posts, settings, menu } = props
   const [heroPost, ...morePosts] = posts || []
   const { title = demo.title, description = demo.description } = settings || {}
 
@@ -26,7 +27,7 @@ export default function IndexPage(props: IndexPageProps) {
 
       <Layout preview={preview} loading={loading}>
         <Container>
-          <BlogHeader title={title} description={description} level={1} />
+          <BlogHeader title={title} description={description} level={1} menuItems={menu} />
           {heroPost && (
             <HeroPost
               title={heroPost.title}

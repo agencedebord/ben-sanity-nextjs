@@ -2,26 +2,47 @@ import cn from 'classnames'
 import { urlForImage } from 'lib/sanity.image'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useState } from 'react'
 
 interface CoverImageProps {
   title: string
   slug?: string
   image: any
   priority?: boolean
+  handleViewImage?: boolean
 }
 
 export default function CoverImage(props: CoverImageProps) {
-  const { title, slug, image: source, priority } = props
+  const { title, slug, image: source, priority, handleViewImage } = props
+  const handleView = (image) => setViewImage(image)
+  const [viewImage, setViewImage] = useState(undefined)
+
   const image = source?.asset?._ref ? (
-    <div
-      className={cn('shadow-small', {
-        'transition-shadow duration-200 hover:shadow-medium': slug,
-      })}
-    >
+    <div className="group h-full overflow-hidden">
+      {viewImage && (
+        <div className="h-screen w-screen p-40 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-black/75">
+          <Image
+            className=""
+            width={2000}
+            height={1000}
+            alt={`Cover Image for ${title}`}
+            src={urlForImage(viewImage).height(1000).width(2000).url()}
+            sizes="100vw"
+            priority={priority}
+          />
+          <div
+            onClick={() => setViewImage(undefined)}
+            className="text-white hover:bg-white hover:text-black transition-all duration-300 font-medium text-3xl absolute right-10 cursor-pointer top-10 rounded-full border-2 border-white w-12 h-12 flex justify-center items-center"
+          >
+            &#10005;
+          </div>
+        </div>
+      )}
       <Image
-        className="h-auto w-full"
+        className="w-full h-full object-cover shadow-lg group-hover:shadow-2xl transition-all duration-300 group-hover:opacity-75 cursor-pointer"
         width={2000}
         height={1000}
+        onClick={() => handleViewImage && handleView(source)}
         alt={`Cover Image for ${title}`}
         src={urlForImage(source).height(1000).width(2000).url()}
         sizes="100vw"
@@ -33,7 +54,7 @@ export default function CoverImage(props: CoverImageProps) {
   )
 
   return (
-    <div className="sm:mx-0">
+    <div className="h-full">
       {slug ? (
         <Link href={`/posts/${slug}`} aria-label={title}>
           {image}

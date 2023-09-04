@@ -5,24 +5,45 @@ import PostTitle from 'components/PostTitle'
 import type { Post } from 'lib/sanity.queries'
 
 export default function PostHeader(
-  props: Pick<Post, 'title' | 'coverImage' | 'date' | 'author' | 'slug'>,
+  props: Pick<
+    Post,
+    | 'title'
+    | 'coverImage'
+    | 'date'
+    | 'author'
+    | 'slug'
+    | 'gallery'
+    | 'content'
+    | 'director'
+    | 'post_categories'
+    | 'youtube_url'
+  >,
 ) {
-  const { title, coverImage, date, author, slug } = props
+  const { title, coverImage, date, author, slug, gallery } = props
   return (
     <>
       <PostTitle>{title}</PostTitle>
-      <div className="hidden md:mb-12 md:block">
-        {author && <Avatar name={author.name} picture={author.picture} />}
-      </div>
-      <div className="mb-8 sm:mx-0 md:mb-16">
-        <CoverImage title={title} image={coverImage} priority slug={slug} />
-      </div>
-      <div className="mx-auto max-w-2xl">
-        <div className="mb-6 block md:hidden">
-          {author && <Avatar name={author.name} picture={author.picture} />}
+      <div className="grid lg:grid-cols-2 gap-10">
+        <div className="h-full">
+          <CoverImage
+            title={title}
+            image={coverImage}
+            priority
+            handleViewImage
+          />
         </div>
-        <div className="mb-6 text-lg">
-          <Date dateString={date} />
+        <div className="gallery grid lg:grid-cols-2 gap-10">
+          {gallery &&
+            gallery.images.map((image) => (
+              <div key={image._key}>
+                <CoverImage
+                  title={title}
+                  image={image}
+                  priority
+                  handleViewImage
+                />
+              </div>
+            ))}
         </div>
       </div>
     </>

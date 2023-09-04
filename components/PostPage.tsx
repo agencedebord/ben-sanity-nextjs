@@ -8,7 +8,7 @@ import PostPageHead from 'components/PostPageHead'
 import PostTitle from 'components/PostTitle'
 import SectionSeparator from 'components/SectionSeparator'
 import * as demo from 'lib/demo.data'
-import type { Post, Settings } from 'lib/sanity.queries'
+import type { Menu, Post, Settings } from 'lib/sanity.queries'
 import { notFound } from 'next/navigation'
 
 export interface PostPageProps {
@@ -17,12 +17,13 @@ export interface PostPageProps {
   post: Post
   morePosts: Post[]
   settings: Settings
+  menu: Menu
 }
 
 const NO_POSTS: Post[] = []
 
 export default function PostPage(props: PostPageProps) {
-  const { preview, loading, morePosts = NO_POSTS, post, settings } = props
+  const { preview, loading, morePosts = NO_POSTS, post, settings, menu } = props
   const { title = demo.title } = settings || {}
 
   const slug = post?.slug
@@ -37,7 +38,7 @@ export default function PostPage(props: PostPageProps) {
 
       <Layout preview={preview} loading={loading}>
         <Container>
-          <BlogHeader title={title} level={2} />
+          <BlogHeader title={title} level={2} menuItems={menu} />
           {preview && !post ? (
             <PostTitle>Loading…</PostTitle>
           ) : (
@@ -48,8 +49,15 @@ export default function PostPage(props: PostPageProps) {
                   coverImage={post.coverImage}
                   date={post.date}
                   author={post.author}
+                  gallery={post.gallery}
                 />
-                <PostBody content={post.content} />
+                <PostBody
+                  content={post.content}
+                  director={post.director}
+                  date={post.date}
+                  post_categories={post.post_categories}
+                  youtube_url={post.youtube_url}
+                />
               </article>
               <SectionSeparator />
               {morePosts?.length > 0 && <MoreStories posts={morePosts} />}

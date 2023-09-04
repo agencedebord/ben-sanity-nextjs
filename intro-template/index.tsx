@@ -56,7 +56,7 @@ export default memo(function IntroTemplate() {
 
           {!hasEnvFile && (
             <div
-              className="mb-6 rounded-lg bg-yellow-100 p-4 text-sm text-yellow-700"
+              className="mb-6  bg-yellow-100 p-4 text-sm text-yellow-700"
               role="alert"
             >
               {`It looks like you haven't set up the local environment variables.`}

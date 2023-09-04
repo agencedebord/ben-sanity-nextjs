@@ -7,9 +7,44 @@ const postFields = groq`
   _updatedAt,
   excerpt,
   coverImage,
+  gallery,
   "slug": slug.current,
+  "post_categories": post_categories->name,
+  youtube_url,
+  "director": director->{name, picture},
   "author": author->{name, picture},
 `
+export const posts = groq`*[_type == "navigation"]{
+  mainNav[]->{ 
+  _id,
+  slug,
+  title
+  }
+}`
+
+export const navigationQuery = groq`*[_type == "navigation"]{
+  pageNav[]->{ 
+  _id,
+  slug,
+  title
+  },
+  mainNav[]->{
+    _id, 
+    name,
+  }
+}`
+
+export const landingQuery = groq`*[_type == "page" && title == "Home"]`
+// export const cvQuery = groq`*[_type == "page" && title == "CV"]`
+export const cvQuery = groq`*[_type == "page" && title == "CV"]{
+  cv[]->{
+      _id,
+    year,
+    title,
+    persons
+  }
+}`
+export const allPosts = groq`*[_type == "post"]`
 
 export const settingsQuery = groq`*[_type == "settings"][0]`
 
@@ -33,6 +68,7 @@ export const postAndMoreStoriesQuery = groq`
 export const postSlugsQuery = groq`
 *[_type == "post" && defined(slug.current)][].slug.current
 `
+export const postCategoriesQuery = groq`*[_type == "post_categories"]`
 
 export const postBySlugQuery = groq`
 *[_type == "post" && slug.current == $slug][0] {
@@ -55,6 +91,13 @@ export interface Post {
   author?: Author
   slug?: string
   content?: any
+  gallery?: any
+  director?: string
+  youtube_url?: string
+  post_categories?: {
+    _id?: number | string
+    name: string
+  }
 }
 
 export interface Settings {
@@ -63,4 +106,15 @@ export interface Settings {
   ogImage?: {
     title?: string
   }
+}
+
+export interface Menu {
+  _id?: number | string
+  slug?: string
+  title?: string
+}
+export interface CV {
+  _id?: number | string
+  slug?: string
+  title?: string
 }
