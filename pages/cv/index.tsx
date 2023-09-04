@@ -30,7 +30,7 @@ export default function IndexPage(props: Props) {
   )
 }
 
-export async function getStaticProps({ ctx }) {
+export const getStaticProps = async (ctx) => {
   const { draftMode = false } = ctx
   const client = getClient(draftMode ? { token: readToken } : undefined)
 
