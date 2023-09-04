@@ -31,7 +31,8 @@ export default function IndexPage(props: Props) {
 }
 
 export async function getStaticProps({ ctx }) {
-  const client = getClient({ token: readToken })
+  const { draftMode = false } = ctx
+  const client = getClient(draftMode ? { token: readToken } : undefined)
 
   const [cv, settings, menu] = await Promise.all([
     getCV(client),
@@ -43,7 +44,7 @@ export async function getStaticProps({ ctx }) {
       cv,
       settings,
       menu,
-      token: readToken,
+      token: draftMode ? readToken : '',
     },
     // If webhooks isn't setup then attempt to re-generate in 1 minute intervals
     revalidate: process.env.SANITY_REVALIDATE_SECRET ? undefined : 60,
