@@ -90,7 +90,7 @@ export const getStaticPaths = async () => {
     paths:
       posts?.map(
         ({ slug, post_categories }) => `/posts/${post_categories}/${slug}`,
-      ) || '404',
+      ) || [],
     fallback: 'blocking',
   }
 }

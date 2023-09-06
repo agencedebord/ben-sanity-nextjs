@@ -66,9 +66,9 @@ export const getStaticPaths = async () => {
   return {
     paths: posts.map((post) => ({
       params: {
-        category: post.post_categories,
+        category: post.post_categories || [],
       },
     })),
-    fallback: true,
+    fallback: 'blocking',
   }
 }
