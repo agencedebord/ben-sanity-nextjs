@@ -22,7 +22,18 @@ export const posts = groq`*[_type == "navigation"]{
   }
 }`
 
-export const navigationQuery = groq`*[_type == "navigation"]{
+export const navigationQuery = groq`*[_type == "navigation" && title == "Menu principal"] {
+  pageNav[]->{ 
+  _id,
+  slug,
+  title
+  },
+  mainNav[]->{
+    _id, 
+    name,
+  }
+}`
+export const footerNavigationQuery = groq`*[_type == "navigation" && title == "Menu footer"] {
   pageNav[]->{ 
   _id,
   slug,
@@ -94,10 +105,7 @@ export interface Post {
   gallery?: any
   director?: string
   youtube_url?: string
-  post_categories?: {
-    _id?: number | string
-    name: string
-  }
+  post_categories?: string
 }
 
 export interface Settings {

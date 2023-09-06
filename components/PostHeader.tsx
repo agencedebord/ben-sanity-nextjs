@@ -19,7 +19,8 @@ export default function PostHeader(
     | 'youtube_url'
   >,
 ) {
-  const { title, coverImage, date, author, slug, gallery } = props
+  const { title, coverImage, date, author, slug, gallery, post_categories } =
+    props
   return (
     <>
       <PostTitle>{title}</PostTitle>
@@ -30,6 +31,7 @@ export default function PostHeader(
             image={coverImage}
             priority
             handleViewImage
+            post_categories={post_categories}
           />
         </div>
         <div className="gallery grid lg:grid-cols-2 gap-10">

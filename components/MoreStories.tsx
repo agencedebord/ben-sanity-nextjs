@@ -14,6 +14,7 @@ export default function MoreStories({ posts }: { posts: Post[] }) {
             author={post.author}
             slug={post.slug}
             excerpt={post.excerpt}
+            post_categories={post.post_categories}
           />
         ))}
       </div>

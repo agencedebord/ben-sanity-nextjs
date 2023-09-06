@@ -21,6 +21,7 @@ export default function PreviewIndexPage(props: IndexPageProps) {
       posts={posts || []}
       settings={settings || {}}
       menu={props.menu || {}}
+      footerMenu={props.footerMenu || {}}
     />
   )
 }

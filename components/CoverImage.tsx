@@ -10,10 +10,11 @@ interface CoverImageProps {
   image: any
   priority?: boolean
   handleViewImage?: boolean
+  post_categories?: string
 }
 
 export default function CoverImage(props: CoverImageProps) {
-  const { title, slug, image: source, priority, handleViewImage } = props
+  const { title, slug, image: source, priority, handleViewImage, post_categories } = props
   const handleView = (image) => setViewImage(image)
   const [viewImage, setViewImage] = useState(undefined)
 
@@ -56,7 +57,7 @@ export default function CoverImage(props: CoverImageProps) {
   return (
     <div className="h-full">
       {slug ? (
-        <Link href={`/posts/${slug}`} aria-label={title}>
+        <Link href={`/posts/${post_categories}/${slug}`} aria-label={title}>
           {image}
         </Link>
       ) : (

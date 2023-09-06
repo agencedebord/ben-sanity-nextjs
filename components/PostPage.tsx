@@ -11,6 +11,8 @@ import * as demo from 'lib/demo.data'
 import type { Menu, Post, Settings } from 'lib/sanity.queries'
 import { notFound } from 'next/navigation'
 
+import { Footer } from './Footer'
+
 export interface PostPageProps {
   preview?: boolean
   loading?: boolean
@@ -18,12 +20,13 @@ export interface PostPageProps {
   morePosts: Post[]
   settings: Settings
   menu: Menu
+  footerMenu: Menu
 }
 
 const NO_POSTS: Post[] = []
 
 export default function PostPage(props: PostPageProps) {
-  const { preview, loading, morePosts = NO_POSTS, post, settings, menu } = props
+  const { preview, loading, morePosts = NO_POSTS, post, settings, menu, footerMenu } = props
   const { title = demo.title } = settings || {}
 
   const slug = post?.slug
@@ -35,7 +38,6 @@ export default function PostPage(props: PostPageProps) {
   return (
     <>
       <PostPageHead settings={settings} post={post} />
-
       <Layout preview={preview} loading={loading}>
         <Container>
           <BlogHeader title={title} level={2} menuItems={menu} />
@@ -47,6 +49,7 @@ export default function PostPage(props: PostPageProps) {
                 <PostHeader
                   title={post.title}
                   coverImage={post.coverImage}
+                  post_categories={post.post_categories}
                   date={post.date}
                   author={post.author}
                   gallery={post.gallery}
@@ -63,6 +66,7 @@ export default function PostPage(props: PostPageProps) {
               {morePosts?.length > 0 && <MoreStories posts={morePosts} />}
             </>
           )}
+          <Footer menuItems={footerMenu} />
         </Container>
       </Layout>
     </>

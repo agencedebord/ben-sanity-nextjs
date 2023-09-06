@@ -2,9 +2,11 @@ import PostPage from 'components/PostPage'
 import PreviewPostPage from 'components/PreviewPostPage'
 import { readToken } from 'lib/sanity.api'
 import {
+  getAllPosts,
   getAllPostsCategories,
   getAllPostsSlugs,
   getClient,
+  getFooterMenu,
   getMenu,
   getPostAndMoreStories,
   getSettings,
@@ -18,6 +20,7 @@ interface PageProps extends SharedPageProps {
   morePosts: Post[]
   settings?: Settings
   menu: Menu
+  footerMenu: Menu
 }
 
 interface Query {
@@ -25,7 +28,7 @@ interface Query {
 }
 
 export default function ProjectSlugRoute(props: PageProps) {
-  const { settings, post, morePosts, menu, draftMode } = props
+  const { settings, post, morePosts, menu, draftMode, footerMenu } = props
 
   if (draftMode) {
     return (
@@ -34,6 +37,7 @@ export default function ProjectSlugRoute(props: PageProps) {
         morePosts={morePosts}
         settings={settings}
         menu={menu}
+        footerMenu={footerMenu}
       />
     )
   }
@@ -44,6 +48,7 @@ export default function ProjectSlugRoute(props: PageProps) {
       morePosts={morePosts}
       settings={settings}
       menu={menu}
+      footerMenu={footerMenu}
     />
   )
 }
@@ -52,10 +57,11 @@ export const getStaticProps: GetStaticProps<PageProps, Query> = async (ctx) => {
   const { draftMode = false, params = {} } = ctx
   const client = getClient(draftMode ? { token: readToken } : undefined)
 
-  const [settings, { post, morePosts }, menu] = await Promise.all([
+  const [settings, { post, morePosts }, menu, footerMenu] = await Promise.all([
     getSettings(client),
     getPostAndMoreStories(client, params.slug),
     getMenu(client),
+    getFooterMenu(client),
   ])
 
   if (!post) {
@@ -70,6 +76,7 @@ export const getStaticProps: GetStaticProps<PageProps, Query> = async (ctx) => {
       morePosts,
       settings,
       menu,
+      footerMenu,
       draftMode,
       token: draftMode ? readToken : '',
     },
@@ -77,10 +84,13 @@ export const getStaticProps: GetStaticProps<PageProps, Query> = async (ctx) => {
 }
 
 export const getStaticPaths = async () => {
-  const slugs = await getAllPostsSlugs()
-  const categories = await getAllPostsCategories()
+  const client = getClient()
+  const posts = await getAllPosts(client)
   return {
-    paths: slugs?.map(({ slug }) => `/posts/${slug}`) || [],
+    paths:
+      posts?.map(
+        ({ slug, post_categories }) => `/posts/${post_categories}/${slug}`,
+      ) || '404',
     fallback: 'blocking',
   }
 }

@@ -12,6 +12,7 @@ import {
   CV,
   cvQuery,
   postCategoriesQuery,
+  footerNavigationQuery,
 } from 'lib/sanity.queries'
 import { createClient, type SanityClient } from 'next-sanity'
 
@@ -49,6 +50,9 @@ export async function getCV(client: SanityClient): Promise<CV> {
 
 export async function getMenu(client: SanityClient): Promise<Menu> {
   return (await client.fetch(navigationQuery)) || {}
+}
+export async function getFooterMenu(client: SanityClient): Promise<Menu> {
+  return (await client.fetch(footerNavigationQuery)) || {}
 }
 
 export async function getAllPosts(client: SanityClient): Promise<Post[]> {

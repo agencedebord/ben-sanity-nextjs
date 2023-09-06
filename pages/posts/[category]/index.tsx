@@ -1,0 +1,74 @@
+import Container from 'components/BlogContainer'
+import BlogHeader from 'components/BlogHeader'
+import Layout from 'components/BlogLayout'
+import { Footer } from 'components/Footer'
+import MoreStories from 'components/MoreStories'
+import PostPage from 'components/PostPage'
+import PreviewPostPage from 'components/PreviewPostPage'
+import { readToken } from 'lib/sanity.api'
+import {
+  getAllPosts,
+  getAllPostsCategories,
+  getAllPostsSlugs,
+  getClient,
+  getFooterMenu,
+  getMenu,
+  getPostAndMoreStories,
+  getSettings,
+} from 'lib/sanity.client'
+import { Menu, Post, Settings } from 'lib/sanity.queries'
+import { GetStaticProps } from 'next'
+import type { SharedPageProps } from 'pages/_app'
+
+export default function AllProjectCategoriesRoute(props) {
+  const { category, posts, menu, settings, footerMenu } = props
+  const { title } = settings || {}
+  return (
+    <>
+      <Layout preview={false} loading={false}>
+        <Container>
+          <BlogHeader title={title} level={2} menuItems={menu} />
+          <h2 className='mt-2 mb-10 font-bold text-4xl'>Projects in {category}</h2>
+          {posts?.length > 0 && <MoreStories posts={posts} />}
+          <Footer menuItems={footerMenu}/>
+        </Container>
+      </Layout>
+    </>
+  )
+}
+
+export async function getStaticProps({ params }) {
+  const client = getClient()
+  const [settings, menu, footerMenu] = await Promise.all([
+    getSettings(client),
+    getMenu(client),
+    getFooterMenu(client)
+  ])
+  const posts = await getAllPosts(client)
+  const postsInSameCategory = posts.filter(
+    (post) => post.post_categories === params.category,
+  )
+
+  return {
+    props: {
+      category: params.category,
+      posts: postsInSameCategory,
+      menu: menu,
+      footerMenu: footerMenu,
+      settings: settings,
+    },
+  }
+}
+
+export const getStaticPaths = async () => {
+  const client = getClient()
+  const posts = await getAllPosts(client)
+  return {
+    paths: posts.map((post) => ({
+      params: {
+        category: post.post_categories,
+      },
+    })),
+    fallback: true,
+  }
+}

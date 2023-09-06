@@ -161,7 +161,10 @@ export default function BlogHeader({
           className="fixed top-0 left-0 z-20 p-2  container mx-auto md:px-16 px-5 bg-white border-b border-gray-200"
           style={{ minWidth: '100%' }}
         >
-          <nav className="flex justify-between w-full" aria-label="Global">
+          <nav
+            className="flex justify-between items-center w-full"
+            aria-label="Global"
+          >
             <div className="flex lg:flex-1">
               <Link href="/" className="">
                 <span className="sr-only">Benjamin Morel</span>
