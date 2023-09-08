@@ -13,6 +13,8 @@ import {
   cvQuery,
   postCategoriesQuery,
   footerNavigationQuery,
+  LegalNotice,
+  legalNoticeQuery,
 } from 'lib/sanity.queries'
 import { createClient, type SanityClient } from 'next-sanity'
 
@@ -50,6 +52,9 @@ export async function getCV(client: SanityClient): Promise<CV> {
 
 export async function getMenu(client: SanityClient): Promise<Menu> {
   return (await client.fetch(navigationQuery)) || {}
+}
+export async function getLegalNotice(client: SanityClient): Promise<LegalNotice> {
+  return (await client.fetch(legalNoticeQuery)) || {}
 }
 export async function getFooterMenu(client: SanityClient): Promise<Menu> {
   return (await client.fetch(footerNavigationQuery)) || {}

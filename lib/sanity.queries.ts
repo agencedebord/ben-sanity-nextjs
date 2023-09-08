@@ -26,7 +26,8 @@ export const navigationQuery = groq`*[_type == "navigation" && title == "Menu pr
   pageNav[]->{ 
   _id,
   slug,
-  title
+  title,
+  "file": PDF_file.asset->url
   },
   mainNav[]->{
     _id, 
@@ -58,6 +59,7 @@ export const cvQuery = groq`*[_type == "page" && title == "CV"]{
 export const allPosts = groq`*[_type == "post"]`
 
 export const settingsQuery = groq`*[_type == "settings"][0]`
+export const legalNoticeQuery = groq`*[_type == "page" && title == "Legal notice"]`
 
 export const indexQuery = groq`
 *[_type == "post"] | order(date desc, _updatedAt desc) {
@@ -125,4 +127,10 @@ export interface CV {
   _id?: number | string
   slug?: string
   title?: string
+}
+export interface LegalNotice {
+  _id?: number | string
+  slug?: string
+  title?: string
+  content?: string
 }

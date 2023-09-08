@@ -57,7 +57,7 @@ export default function CoverImage(props: CoverImageProps) {
   return (
     <div className="h-full">
       {slug ? (
-        <Link href={`/posts/${post_categories}/${slug}`} aria-label={title}>
+        <Link href={`/projects/${post_categories}/${slug}`} aria-label={title}>
           {image}
         </Link>
       ) : (

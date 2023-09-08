@@ -20,7 +20,7 @@ export interface IndexPageProps {
 
 export default function IndexPage(props: IndexPageProps) {
   const { preview, loading, posts, settings, menu, footerMenu } = props
-  const [heroPost, ...morePosts] = posts || []
+  // const [heroPost, ...morePosts] = posts || []
   const { title = demo.title, description = demo.description } = settings || {}
 
   return (
@@ -29,7 +29,7 @@ export default function IndexPage(props: IndexPageProps) {
       <Layout preview={preview} loading={loading}>
         <Container>
           <BlogHeader title={title} description={description} level={1} menuItems={menu} />
-          {heroPost && (
+          {/* {heroPost && (
             <HeroPost
               title={heroPost.title}
               coverImage={heroPost.coverImage}
@@ -39,9 +39,9 @@ export default function IndexPage(props: IndexPageProps) {
               excerpt={heroPost.excerpt}
               post_categories={heroPost.post_categories}
             />
-          )}
-          {morePosts.length > 0 && <MoreStories posts={morePosts} />}
-          <Footer menuItems={footerMenu} />
+          )} */}
+          {posts.length > 0 && <MoreStories posts={posts} />}
+          <Footer menuItems={footerMenu} settings={settings} />
         </Container>
       </Layout>
     </>

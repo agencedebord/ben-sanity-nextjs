@@ -33,7 +33,7 @@ export default function HeroPost(
         <div>
           <h3 className="mb-4 text-4xl font-bold leading-tight lg:text-6xl">
             <Link
-              href={`/posts/${post_categories}/${slug}`}
+              href={`/projects/${post_categories}/${slug}`}
               className="hover:underline"
             >
               {title || 'Untitled'}

@@ -1,28 +1,33 @@
 export const page = {
-  name: "page",
-  title: "Page",
-  type: "document",
+  name: 'page',
+  title: 'Page',
+  type: 'document',
   fields: [
     {
-      name: "title",
-      title: "Title",
-      type: "string",
+      name: 'title',
+      title: 'Title',
+      type: 'string',
     },
     {
-      name: "slug",
-      title: "Slug",
-      type: "slug",
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
       options: {
-        source: "title",
+        source: 'title',
       },
     },
     {
-      name: "mainImage",
-      title: "Main image",
-      type: "image",
+      name: 'mainImage',
+      title: 'Main image',
+      type: 'image',
       options: {
         hotspot: true,
       },
+    },
+    {
+      name: 'PDF_file',
+      title: 'PDF file',
+      type: 'file',
     },
     {
       name: 'content',
@@ -30,7 +35,7 @@ export const page = {
       type: 'array',
       of: [
         {
-          type: 'block'
+          type: 'block',
         },
         {
           type: 'image',
@@ -45,45 +50,45 @@ export const page = {
                 people that can rely on it to have a good idea of 
                 what\'s on your page.`,
               options: {
-                isHighlighted: true
-              }
-            }
-          ]
-        }
-      ]
+                isHighlighted: true,
+              },
+            },
+          ],
+        },
+      ],
     },
     {
-      title: "Do you want to display posts?",
-      name: "posts_boolean",
-      type: "boolean",
-      initialValue: false
+      title: 'Do you want to display posts?',
+      name: 'posts_boolean',
+      type: 'boolean',
+      initialValue: false,
     },
     {
-      title: "Posts to display",
-      name: "mainNav",
-      description: "Select posts for the top menu",
-      type: "array",
-      of: [{ type: "reference", to: [{ type: "post" }] }],
+      title: 'Posts to display',
+      name: 'mainNav',
+      description: 'Select posts for the top menu',
+      type: 'array',
+      of: [{ type: 'reference', to: [{ type: 'post' }] }],
       hidden: ({ document }) => !document?.posts_boolean,
     },
     {
       title: "Do you to pick experiences from 'CV'?",
-      name: "experiences_boolean",
-      type: "boolean",
-      initialValue: false
+      name: 'experiences_boolean',
+      type: 'boolean',
+      initialValue: false,
     },
     {
-      title: "CV",
-      name: "cv",
-      type: "array",
-      of: [{ type: "reference", to: [{ type: "cv" }] }],
+      title: 'CV',
+      name: 'cv',
+      type: 'array',
+      of: [{ type: 'reference', to: [{ type: 'cv' }] }],
       hidden: ({ document }) => !document?.experiences_boolean,
     },
   ],
   preview: {
     select: {
-      title: "title",
-      media: "mainImage",
+      title: 'title',
+      media: 'mainImage',
     },
   },
-};
+}

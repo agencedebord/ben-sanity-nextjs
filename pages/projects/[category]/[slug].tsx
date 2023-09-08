@@ -89,7 +89,7 @@ export const getStaticPaths = async () => {
   return {
     paths:
       posts?.map(
-        ({ slug, post_categories }) => `/posts/${post_categories}/${slug}`,
+        ({ slug, post_categories }) => `/projects/${post_categories}/${slug}`,
       ) || [],
     fallback: 'blocking',
   }

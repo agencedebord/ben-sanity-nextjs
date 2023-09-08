@@ -20,6 +20,7 @@ interface Query {
 }
 
 export default function IndexPage(props: Props) {
+  const { settings } = props;
   return (
     <Layout preview={false}>
       <Container>
@@ -29,7 +30,7 @@ export default function IndexPage(props: Props) {
           level={1}
           menuItems={props.menu}
         />
-        <Contact />
+        <Contact infos={settings} />
       </Container>
     </Layout>
   )

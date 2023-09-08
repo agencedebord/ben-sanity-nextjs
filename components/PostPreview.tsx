@@ -13,7 +13,6 @@ export default function PostPreview({
   slug,
   post_categories,
 }: Omit<Post, '_id'>) {
-  console.log(post_categories)
   return (
     <div>
       <div className="mb-5">
@@ -28,16 +27,19 @@ export default function PostPreview({
       <div className="flex justify-between items-center">
         <h3 className="mb-3 text-3xl font-bold leading-snug">
           <Link
-            href={`/posts/${post_categories}/${slug}`}
+            href={`/projects/${post_categories}/${slug}`}
             className="hover:underline"
           >
             {title}
           </Link>
         </h3>
         {post_categories && (
-          <div className="bg-slate-400 text-white rounded-md p-1 px-3">
+          <Link
+            href={`/projects/${post_categories}/`}
+            className="bg-slate-900 text-white rounded-md p-1 px-3 hover:bg-blue-500"
+          >
             {post_categories}
-          </div>
+          </Link>
         )}
       </div>
       <div className="mb-4 text-lg">

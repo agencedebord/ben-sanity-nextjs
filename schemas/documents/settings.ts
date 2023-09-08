@@ -23,6 +23,11 @@ export const settings = {
       type: "string",
     },
     {
+      name: "phone2",
+      title: "Phone",
+      type: "string",
+    },
+    {
       name: "address",
       title: "Address",
       type: "string",

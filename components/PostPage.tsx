@@ -66,7 +66,7 @@ export default function PostPage(props: PostPageProps) {
               {morePosts?.length > 0 && <MoreStories posts={morePosts} />}
             </>
           )}
-          <Footer menuItems={footerMenu} />
+          <Footer menuItems={footerMenu} settings={settings} />
         </Container>
       </Layout>
     </>

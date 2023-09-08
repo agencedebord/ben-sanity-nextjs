@@ -17,6 +17,7 @@ export default function BlogHeader({
   menuItems
 }) {
   const Navigation = () => {
+    console.log(menuItems[0]['pageNav'])
     return (
       <>
         <div className="group relative">
@@ -26,7 +27,7 @@ export default function BlogHeader({
           <div className="invisible absolute group-hover:visible bg-white p-4 py-0 -left-3  border-t border-gray-200">
             {menuItems[0]['mainNav']?.map((item) => (
               <Link
-                href={`/posts/${item.name}`}
+                href={`/projects/${item.name}`}
                 key={item._id}
                 className="-mx-3 block px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50 border-b  border-gray-200"
               >
@@ -37,8 +38,13 @@ export default function BlogHeader({
         </div>
         {menuItems[0]['pageNav']?.map((item) => (
           <Link
-            href={`/${item.slug?.current}`}
+            href={`${
+              item.slug?.current === 'cv'
+                ? item?.file
+                : '/' + item.slug?.current
+            }`}
             key={item._id}
+            target={item.slug?.current === 'cv' ? '_blank' : '_self'}
             className="-mx-3 block  px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
           >
             {item.title}
