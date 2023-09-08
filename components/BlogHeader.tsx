@@ -118,7 +118,7 @@ export default function BlogHeader({
                   <Link href="/" className="-m-1.5 p-1.5">
                     <span className="sr-only">Benjamin Morel</span>
                     <div className="relative flex flex-col justify-center">
-                      <h1 className="relativ z-10 text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tighter leading-tight md:leading-none text-center md:text-left">
+                      <h1 className="relativ z-10 text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tighter leading-tight md:leading-none">
                         Benjamin Morel
                       </h1>
                       <h2 className="uppercase tracking-widest text-gray-500">
