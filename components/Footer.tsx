@@ -4,7 +4,7 @@ export const Footer = ({ menuItems, settings }) => {
   return (
     <footer className="my-5 flex justify-between items-center py-5 border-t border-gray-200">
       <div className="relative flex flex-col justify-center">
-        <h1 className="relativ z-10 text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tighter leading-tight md:leading-none text-center md:text-left">
+        <h1 className="relativ z-10 text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tighter leading-tight md:leading-none">
           Benjamin Morel
         </h1>
         <h2 className="uppercase tracking-widest text-gray-500">
