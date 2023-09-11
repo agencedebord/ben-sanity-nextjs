@@ -27,17 +27,30 @@ export const page = {
       },
     },
     {
+      title: 'Do you want to display main image?',
+      name: 'mainImage_boolean',
+      type: 'boolean',
+      initialValue: false,
+    },
+    {
       name: 'mainImage',
       title: 'Main image',
       type: 'image',
       options: {
         hotspot: true,
       },
+      hidden: ({ document }) => !document?.mainImage_boolean,
     },
     {
       name: 'PDF_file',
       title: 'PDF file',
       type: 'file',
+    },
+    {
+      title: 'Do you want to display content?',
+      name: 'content_boolean',
+      type: 'boolean',
+      initialValue: false,
     },
     {
       name: 'content',
@@ -66,6 +79,7 @@ export const page = {
           ],
         },
       ],
+      hidden: ({ document }) => !document?.content,
     },
     {
       title: 'Do you want to display posts?',
