@@ -36,7 +36,7 @@ export default function PostInfos({
       {post_categories && (
         <div>
           <Subtitle text="Genre" />
-          {post_categories}
+          {post_categories.charAt(0).toUpperCase() + post_categories.slice(1)}
         </div>
       )}
     </div>

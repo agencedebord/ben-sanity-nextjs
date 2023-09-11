@@ -5,6 +5,7 @@ import { description, title } from 'lib/demo.data'
 import { readToken } from 'lib/sanity.api'
 import {
   getClient,
+  getFooterMenu,
   getLegalNotice,
   getMenu,
   getSettings,
@@ -15,11 +16,13 @@ import { Settings } from 'sanity'
 
 import Contact from '../../components/Contact'
 import PostTitle from 'components/PostTitle'
+import { Footer } from 'components/Footer'
 
 interface Props {
   menu: Menu
   settings: Settings
   legalNoticeContent: LegalNotice
+  footerMenu: Menu
 }
 
 interface Query {
@@ -27,18 +30,19 @@ interface Query {
 }
 
 export default function IndexPage(props: Props) {
-  const { settings, legalNoticeContent } = props
+  const { menu, settings, legalNoticeContent, footerMenu } = props
   console.log(legalNoticeContent[0])
   return (
     <Layout preview={false}>
       <Container>
         <BlogHeader
+          settings={settings}
           title={title}
           description={description}
           level={1}
-          menuItems={props.menu}
+          menuItems={menu}
         />
-        <div>
+        <div className="mb-20">
           <h1 className="text-5xl font-bold mb-5">Legal notice</h1>
           <div>
             {legalNoticeContent[0]?.content.map((content, index: number) => (
@@ -61,6 +65,7 @@ export default function IndexPage(props: Props) {
             ))}
           </div>
         </div>
+        <Footer menuItems={footerMenu} settings={settings} />
       </Container>
     </Layout>
   )
@@ -70,16 +75,18 @@ export const getStaticProps = async (ctx) => {
   const { draftMode = false } = ctx
   const client = getClient(draftMode ? { token: readToken } : undefined)
 
-  const [settings, legalNoticeContent, menu] = await Promise.all([
+  const [settings, legalNoticeContent, menu, footerMenu] = await Promise.all([
     getSettings(client),
     getLegalNotice(client),
     getMenu(client),
+    getFooterMenu(client),
   ])
   return {
     props: {
       menu,
       settings,
       legalNoticeContent,
+      footerMenu,
       draftMode,
       token: draftMode ? readToken : '',
     },

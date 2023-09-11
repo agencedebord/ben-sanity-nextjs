@@ -24,7 +24,7 @@ export default function PostHeader(
   return (
     <>
       <PostTitle>{title}</PostTitle>
-      <div className="grid lg:grid-cols-2 gap-10">
+      <div className="grid  gap-10">
         <div className="h-full">
           <CoverImage
             title={title}
@@ -34,7 +34,7 @@ export default function PostHeader(
             post_categories={post_categories}
           />
         </div>
-        <div className="gallery grid lg:grid-cols-2 gap-10">
+        <div className="gallery grid md:grid-cols-3 grid-cols-2  gap-10">
           {gallery &&
             gallery.images.map((image) => (
               <div key={image._key}>

@@ -26,26 +26,26 @@ export const Footer = ({ menuItems, settings }) => {
         </div>
         <div className="grid gap-x-10">
           <Link
-            className=" text-blue-600 text-right"
+            className=" text-gray-700 underline text-right"
             href={`mailto:${settings?.email}`}
           >
             {settings?.email}
           </Link>
           <Link
-            className=" text-blue-600 text-right"
+            className=" text-gray-700 underline text-right"
             href={`https://www.google.fr/maps/place/Chau.+de+Bruxelles+416,+1190+Forest,+Belgique/@50.8224507,4.3296809,17z/data=!3m1!4b1!4m6!3m5!1s0x47c3c4472c59ce13:0x7221596c83e04ad7!8m2!3d50.8224507!4d4.3322558!16s%2Fg%2F11gfmmjv5f?entry=ttu`}
             target="_blank"
           >
             {settings?.address}
           </Link>
           <Link
-            className=" text-blue-600 text-right"
+            className=" text-gray-700 underline text-right"
             href={`tel:${settings?.phone}`}
           >
             {settings?.phone}
           </Link>
           <Link
-            className=" text-blue-600 text-right"
+            className=" text-gray-700 underline text-right"
             href={`tel:${settings?.phone2}`}
           >
             {settings?.phone2}

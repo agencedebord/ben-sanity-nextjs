@@ -65,7 +65,7 @@ export default memo(function IntroTemplate() {
                   href={
                     'https://github.com/sanity-io/nextjs-blog-cms-sanity-v3#step-2-set-up-the-project-locally'
                   }
-                  className={`mx-1 underline hover:text-blue-800`}
+                  className={`mx-1 underline hover:text-gray-700`}
                   target="_blank"
                   rel="noreferrer"
                 >

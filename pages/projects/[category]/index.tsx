@@ -27,7 +27,7 @@ export default function AllProjectCategoriesRoute(props) {
     <>
       <Layout preview={false} loading={false}>
         <Container>
-          <BlogHeader title={title} level={2} menuItems={menu} />
+          <BlogHeader settings={settings} title={title} level={2} menuItems={menu} />
           <h2 className='mt-2 mb-10 font-bold text-4xl'>Projects in {category}</h2>
           {posts?.length > 0 && <MoreStories posts={posts} />}
           <Footer menuItems={footerMenu} settings={settings}/>
