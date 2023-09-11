@@ -3,6 +3,8 @@ import { groq } from 'next-sanity'
 const postFields = groq`
   _id,
   title,
+  meta_description,
+  meta_title,
   date,
   _updatedAt,
   excerpt,
@@ -97,6 +99,8 @@ export interface Author {
 export interface Post {
   _id: string
   title?: string
+  meta_description?: string
+  meta_title?: string
   coverImage?: any
   date?: string
   _updatedAt?: string
@@ -111,11 +115,13 @@ export interface Post {
 }
 
 export interface Settings {
-  title?: string
-  description?: any[]
-  ogImage?: {
-    title?: string
-  }
+  site_title?: string
+  site_subtitle?: string
+  email?: string
+  phone?: string
+  phone2?: string
+  address?: string
+  description?: string
 }
 
 export interface Menu {

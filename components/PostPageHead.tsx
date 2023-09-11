@@ -10,11 +10,18 @@ export interface PostPageHeadProps {
 }
 
 export default function PostPageHead({ settings, post }: PostPageHeadProps) {
-  const title = settings.title ?? demo.title
+  const title = post.meta_title
+  const description = post.meta_description
+
   return (
     <Head>
-      <title>{post.title ? `${post.title} | ${title}` : title}</title>
+      <title>{post.title ? `Projects | ${post.title}` : title}</title>
       <BlogMeta />
+      <meta
+        key="description"
+        name="description"
+        content={description ?? settings.description}
+      />
       {post.coverImage?.asset?._ref && (
         <meta
           property="og:image"

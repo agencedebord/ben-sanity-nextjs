@@ -5,8 +5,9 @@ import HeroPost from 'components/HeroPost'
 import IndexPageHead from 'components/IndexPageHead'
 import MoreStories from 'components/MoreStories'
 import IntroTemplate from 'intro-template'
-import * as demo from 'lib/demo.data'
+import { description } from 'lib/demo.data'
 import type { Menu, Post, Settings } from 'lib/sanity.queries'
+
 import { Footer } from './Footer'
 
 export interface IndexPageProps {
@@ -21,14 +22,18 @@ export interface IndexPageProps {
 export default function IndexPage(props: IndexPageProps) {
   const { preview, loading, posts, settings, menu, footerMenu } = props
   const [heroPost, ...morePosts] = posts || []
-  const { title = demo.title, description = demo.description } = settings || {}
+  const { site_title, description } = settings || {}
 
   return (
     <>
       <IndexPageHead settings={settings} />
       <Layout preview={preview} loading={loading}>
         <Container>
-          <BlogHeader settings={settings} title={title} description={description} level={1} menuItems={menu} />
+          <BlogHeader
+            settings={settings}
+            level={1}
+            menuItems={menu}
+          />
           {heroPost && (
             <HeroPost
               title={heroPost.title}

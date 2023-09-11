@@ -3,6 +3,7 @@ import BlogHeader from 'components/BlogHeader'
 import Layout from 'components/BlogLayout'
 import { CVList } from 'components/CVList'
 import { Footer } from 'components/Footer'
+import IndexPageHead from 'components/IndexPageHead'
 import { description, title } from 'lib/demo.data'
 import { readToken } from 'lib/sanity.api'
 import { getClient, getCV, getFooterMenu, getMenu, getSettings } from 'lib/sanity.client'
@@ -18,19 +19,24 @@ interface Props {
 export default function IndexPage(props: Props) {
   const { cv, menu, settings, footerMenu } = props
   return (
-    <Layout preview={false}>
-      <Container>
-        <BlogHeader
-          settings={settings}
-          title={title}
-          description={description}
-          level={1}
-          menuItems={menu}
-        />
-        <CVList data={cv[0].cv} />
-        <Footer menuItems={footerMenu} settings={settings}/>
-      </Container>
-    </Layout>
+    <>
+    <IndexPageHead 
+    settings={settings}
+         meta_title={settings.site_title + ' - Contact'}
+         meta_description={settings.description ?? settings.description}
+    />
+      <Layout preview={false}>
+        <Container>
+          <BlogHeader
+            settings={settings} 
+            level={1}
+            menuItems={menu}
+          />
+          <CVList data={cv[0].cv} />
+          <Footer menuItems={footerMenu} settings={settings} />
+        </Container>
+      </Layout>
+    </>
   )
 }
 

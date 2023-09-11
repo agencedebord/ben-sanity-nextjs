@@ -1,89 +1,99 @@
 import { PlayIcon } from "@sanity/icons";
 
 export const post = {
-  name: "post",
-  title: "Projects",
-  type: "document",
+  name: 'post',
+  title: 'Projects',
+  type: 'document',
   icon: PlayIcon,
   fields: [
     {
-      name: "title",
-      title: "Title",
-      type: "string",
+      name: 'title',
+      title: 'Title',
+      type: 'string',
       validation: (Rule) => Rule.required(),
     },
     {
-      name: "slug",
-      title: "Slug",
-      type: "slug",
+      name: 'meta_title',
+      title: 'Meta title',
+      type: 'string',
+    },
+    {
+      name: 'meta_description',
+      title: 'Meta description',
+      type: 'string',
+    },
+    {
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
       options: {
-        source: "title",
+        source: 'title',
         maxLength: 96,
       },
       validation: (Rule) => Rule.required(),
     },
     {
-      name: "content",
-      title: "Content",
-      type: "array",
-      of: [{ type: "block" }],
+      name: 'content',
+      title: 'Content',
+      type: 'array',
+      of: [{ type: 'block' }],
     },
     {
-      name: "excerpt",
-      title: "Excerpt",
-      type: "string",
+      name: 'excerpt',
+      title: 'Excerpt',
+      type: 'string',
     },
     {
-      name: "coverImage",
-      title: "Cover Image",
-      type: "image",
+      name: 'coverImage',
+      title: 'Cover Image',
+      type: 'image',
       options: {
         hotspot: true,
       },
     },
     {
-      name: "youtube_url",
-      title: "Youtube URL",
-      type: "string",
+      name: 'youtube_url',
+      title: 'Youtube URL',
+      type: 'string',
     },
     {
-      name: "gallery",
+      name: 'gallery',
       title: "Gallerie simple d'images",
-      type: "gallery",
-      to: [{ type: "gallery" }],
+      type: 'gallery',
+      to: [{ type: 'gallery' }],
     },
     {
-      name: "date",
-      title: "Date",
-      type: "datetime",
+      name: 'date',
+      title: 'Date',
+      type: 'datetime',
     },
     {
-      name: "year",
-      title: "Year",
-      type: "string",
+      name: 'year',
+      title: 'Year',
+      type: 'string',
     },
     {
-      name: "director",
-      title: "Director",
-      type: "reference",
-      to: [{ type: "director" }],
+      name: 'director',
+      title: 'Director',
+      type: 'reference',
+      to: [{ type: 'director' }],
     },
     {
-      name: "post_categories",
-      title: "Projects categories",
-      type: "reference",
-      to: [{ type: "post_categories" }],
+      name: 'post_categories',
+      title: 'Projects categories',
+      type: 'reference',
+      to: [{ type: 'post_categories' }],
     },
   ],
   preview: {
     select: {
-      title: "title",
-      author: "author.name",
-      media: "coverImage",
+      title: 'title',
+      author: 'author.name',
+      media: 'coverImage',
     },
     prepare(selection) {
-      const { author } = selection;
-      return { ...selection, subtitle: author && `by ${author}` };
+      const { author } = selection
+      return { ...selection, subtitle: author && `by ${author}` }
     },
   },
-};
+}

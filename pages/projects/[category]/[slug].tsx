@@ -1,4 +1,5 @@
 import PostPage from 'components/PostPage'
+import PostPageHead from 'components/PostPageHead'
 import PreviewPostPage from 'components/PreviewPostPage'
 import { readToken } from 'lib/sanity.api'
 import {

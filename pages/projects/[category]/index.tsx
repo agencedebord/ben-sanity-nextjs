@@ -2,6 +2,7 @@ import Container from 'components/BlogContainer'
 import BlogHeader from 'components/BlogHeader'
 import Layout from 'components/BlogLayout'
 import { Footer } from 'components/Footer'
+import IndexPageHead from 'components/IndexPageHead'
 import MoreStories from 'components/MoreStories'
 import PostPage from 'components/PostPage'
 import PreviewPostPage from 'components/PreviewPostPage'
@@ -22,15 +23,27 @@ import type { SharedPageProps } from 'pages/_app'
 
 export default function AllProjectCategoriesRoute(props) {
   const { category, posts, menu, settings, footerMenu } = props
-  const { title } = settings || {}
+  const { site_title } = settings || {}
   return (
     <>
+      <IndexPageHead
+        settings={settings}
+        meta_title={
+          site_title +
+          ' - ' +
+          category.charAt(0).toUpperCase() +
+          category.slice(1)
+        }
+        meta_description={settings.description}
+      />
       <Layout preview={false} loading={false}>
         <Container>
-          <BlogHeader settings={settings} title={title} level={2} menuItems={menu} />
-          <h2 className='mt-2 mb-10 font-bold text-4xl'>Projects in {category}</h2>
+          <BlogHeader settings={settings} level={2} menuItems={menu} />
+          <h2 className="mt-2 mb-10 font-bold text-4xl">
+            Projects in {category}
+          </h2>
           {posts?.length > 0 && <MoreStories posts={posts} />}
-          <Footer menuItems={footerMenu} settings={settings}/>
+          <Footer menuItems={footerMenu} settings={settings} />
         </Container>
       </Layout>
     </>

@@ -9,6 +9,16 @@ export const page = {
       type: 'string',
     },
     {
+      name: 'meta_title',
+      title: 'Meta title',
+      type: 'string',
+    },
+    {
+      name: 'meta_description',
+      title: 'Meta description',
+      type: 'string',
+    },
+    {
       name: 'slug',
       title: 'Slug',
       type: 'slug',

@@ -19,6 +19,17 @@ export const settings = {
       validation: (Rule) => Rule.required(),
     },
     {
+      name: 'description',
+      title: 'Meta description (default)',
+      type: 'string',
+      validation: (Rule) => [
+        Rule.required()
+          .min(50)
+          .error('A title of min. 10 characters is required'),
+        Rule.max(160).warning('Shorter titles are usually better'),
+      ],
+    },
+    {
       name: 'email',
       title: 'Email',
       type: 'string',

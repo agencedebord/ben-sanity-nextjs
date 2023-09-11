@@ -7,14 +7,10 @@ import styles from './BlogHeader.module.css'
 
 export default function BlogHeader({
   settings,
-  title,
-  description,
   level,
   menuItems,
 }: {
   settings
-  title: string
-  description?: any[]
   level: 1 | 2
   menuItems
 }) {

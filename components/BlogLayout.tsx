@@ -1,4 +1,6 @@
 import AlertBanner from 'components/AlertBanner'
+// eslint-disable-next-line @next/next/no-document-import-in-page
+import { Head } from 'next/document'
 
 export default function BlogLayout({
   preview,
