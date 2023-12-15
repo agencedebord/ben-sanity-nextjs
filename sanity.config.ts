@@ -29,7 +29,7 @@ function getPreviewUrl(doc: SanityDocument, type:string) {
   const path = `${doc?.slug["current"] !== "home" ? `${doc?.slug["current"]}` : "" }`
   return window.location.host.includes('localhost')
     ? `http://localhost:3000/${path}`
-    : `${window.location.host}/${path}`
+    : `https://ben-sanity-nextjs.vercel.app/${path}`
 }
 
 const defaultDocumentNode: DefaultDocumentNodeResolver = (
