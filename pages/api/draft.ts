@@ -12,7 +12,7 @@ import { isValidSecret } from 'sanity-plugin-iframe-pane/is-valid-secret'
 
 function redirectToPreview(
   res: NextApiResponse<string | void>,
-  Location: '/' | `/projects/${string}`,
+  Location: '/' | `/${string}`,
 ): void {
   // Enable Draft Mode by setting the cookies
   res.setDraftMode({ enable: true })
@@ -66,5 +66,5 @@ export default async function preview(
 
   // Redirect to the path from the fetched post
   // We don't redirect to req.query.slug as that might lead to open redirect vulnerabilities
-  redirectToPreview(res, `/projects/${post.slug}`)
+  redirectToPreview(res, `/${post.slug !== "home" ? post.slug : ""}`)
 }

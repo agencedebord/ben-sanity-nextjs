@@ -19,6 +19,7 @@ import { previewUrl } from 'sanity-plugin-iframe-pane/preview-url'
 
 import { schemaTypes } from "./schemas/schemaTypes"
 
+
 const title =
   process.env.NEXT_PUBLIC_SANITY_PROJECT_TITLE || 'Next.js Blog with Sanity.io'
 

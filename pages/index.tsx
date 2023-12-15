@@ -18,8 +18,6 @@ interface Query {
 }
 
 
-
-
 export default function Page(props: PageProps) {
   const { posts, settings, draftMode, menu, footerMenu } = props
 

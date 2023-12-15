@@ -35,7 +35,7 @@ export default function PostHeader(
           />
         </div>
         <div className="gallery grid md:grid-cols-3 grid-cols-2  gap-10">
-          {gallery &&
+          {gallery.images &&
             gallery.images.map((image) => (
               <div key={image._key}>
                 <CoverImage

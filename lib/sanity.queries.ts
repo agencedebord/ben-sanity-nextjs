@@ -86,7 +86,7 @@ export const postSlugsQuery = groq`
 export const postCategoriesQuery = groq`*[_type == "post_categories"]`
 
 export const postBySlugQuery = groq`
-*[_type == "post" && slug.current == $slug][0] {
+*[_type == "page" && slug.current == $slug][0] {
   ${postFields}
 }
 `
