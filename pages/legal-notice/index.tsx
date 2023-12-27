@@ -30,7 +30,7 @@ interface Query {
 
 export default function IndexPage(props: Props) {
   const { menu, settings, legalNoticeContent, footerMenu } = props
-  console.log(legalNoticeContent[0])
+
   return (
     <>
       <IndexPageHead

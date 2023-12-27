@@ -85,7 +85,12 @@ export const postSlugsQuery = groq`
 `
 export const postCategoriesQuery = groq`*[_type == "post_categories"]`
 
-export const postBySlugQuery = groq`
+export const projectBySlugQuery = groq`
+*[_type == "post" && slug.current == $slug][0] {
+  ${postFields}
+}
+`
+export const pageBySlugQuery = groq`
 *[_type == "page" && slug.current == $slug][0] {
   ${postFields}
 }
@@ -122,6 +127,7 @@ export interface Settings {
   phone2?: string
   address?: string
   description?: string
+  
 }
 
 export interface Menu {
