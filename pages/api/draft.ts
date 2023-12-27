@@ -5,14 +5,21 @@ import {
   projectId,
   useCdn,
 } from 'lib/sanity.api'
-import { postBySlugQuery } from 'lib/sanity.queries'
+import { pageBySlugQuery, projectBySlugQuery } from 'lib/sanity.queries'
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { createClient } from 'next-sanity'
 import { isValidSecret } from 'sanity-plugin-iframe-pane/is-valid-secret'
 
+type StaleRoute =
+  | '/'
+  | `/${string}`
+  | '/projects'
+  | `/projects/${string}`
+  | `/projects/${string}/${string}`
+
 function redirectToPreview(
   res: NextApiResponse<string | void>,
-  Location: '/' | `/${string}`,
+  Location: StaleRoute,
 ): void {
   // Enable Draft Mode by setting the cookies
   res.setDraftMode({ enable: true })
@@ -55,16 +62,36 @@ export default async function preview(
   }
 
   // Check if the post with the given `slug` exists
-  const post = await client.fetch(postBySlugQuery, {
-    slug: req.query.slug,
-  })
+  let post
+  switch (req.query.type) {
+    case 'post':
+      post = await client.fetch(projectBySlugQuery, {
+        slug: req.query.slug,
+      })
+      break
+    case 'page':
+      post = await client.fetch(pageBySlugQuery, {
+        slug: req.query.slug,
+      })
+      break
+  }
 
   // If the slug doesn't exist prevent preview mode from being enabled
   if (!post) {
     return res.status(401).send('Invalid slug')
   }
 
+  let path: StaleRoute = '/'
+  switch (req.query.type) {
+    case 'post':
+      path = `/projects/${post.post_categories}/${post.slug}`
+      break
+    case 'page':
+      path = `/${post.slug !== 'home' ? post.slug : ''}`
+      break
+  }
+
   // Redirect to the path from the fetched post
   // We don't redirect to req.query.slug as that might lead to open redirect vulnerabilities
-  redirectToPreview(res, `/${post.slug !== "home" ? post.slug : ""}`)
+  redirectToPreview(res, path)
 }

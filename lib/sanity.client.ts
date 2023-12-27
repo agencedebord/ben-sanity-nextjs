@@ -5,7 +5,7 @@ import {
   navigationQuery,
   type Post,
   postAndMoreStoriesQuery,
-  postBySlugQuery,
+  pageBySlugQuery,
   postSlugsQuery,
   type Settings,
   settingsQuery,
@@ -81,7 +81,7 @@ export async function getPostBySlug(
   client: SanityClient,
   slug: string,
 ): Promise<Post> {
-  return (await client.fetch(postBySlugQuery, { slug })) || ({} as any)
+  return (await client.fetch(pageBySlugQuery, { slug })) || ({} as any)
 }
 
 export async function getPostAndMoreStories(

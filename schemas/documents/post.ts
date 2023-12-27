@@ -85,15 +85,4 @@ export const post = {
       to: [{ type: 'post_categories' }],
     },
   ],
-  preview: {
-    select: {
-      title: 'title',
-      author: 'author.name',
-      media: 'coverImage',
-    },
-    prepare(selection) {
-      const { author } = selection
-      return { ...selection, subtitle: author && `by ${author}` }
-    },
-  },
 }

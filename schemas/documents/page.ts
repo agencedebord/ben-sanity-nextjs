@@ -109,10 +109,4 @@ export const page = {
       hidden: ({ document }) => !document?.experiences_boolean,
     },
   ],
-  preview: {
-    select: {
-      title: 'title',
-      media: 'mainImage',
-    },
-  },
 }
