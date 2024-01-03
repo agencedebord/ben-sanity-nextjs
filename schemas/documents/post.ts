@@ -50,6 +50,22 @@ export const post = {
       options: {
         hotspot: true,
       },
+      fields: [
+        {
+          name: 'height',
+          title: 'Hauteur',
+          type: 'number',
+          placeholder: '1000',
+          initialValue: () => 1000,
+        },
+        {
+          name: 'width',
+          title: 'Largeur',
+          type: 'number',
+          initialValue: () => 2000,
+          placeholder: '2000',
+        },
+      ],
     },
     {
       name: 'youtube_url',
