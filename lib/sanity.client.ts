@@ -90,3 +90,12 @@ export async function getPostAndMoreStories(
 ): Promise<{ post: Post; morePosts: Post[] }> {
   return await client.fetch(postAndMoreStoriesQuery, { slug })
 }
+
+export async function getImageSize(
+  client: SanityClient,
+  id: string,
+): Promise<any> {
+  return (await client.fetch(`*[_id == $id][0].metadata.dimensions{ height, width }`, {
+    id: id,
+  })) || []
+}

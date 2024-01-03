@@ -1,4 +1,6 @@
 import { PlayIcon } from "@sanity/icons";
+import { description } from 'lib/demo.data'
+import ImageSize from 'lib/utils'
 
 export const post = {
   name: 'post',
@@ -33,6 +35,38 @@ export const post = {
       validation: (Rule) => Rule.required(),
     },
     {
+      name: 'contenus',
+      title: 'Contenus',
+      type: 'object',
+      fields: [
+        {
+          name: 'items',
+          type: 'array',
+          title: 'Items',
+          of: [
+            {
+              type: 'object',
+              fields: [
+                {
+                  name: 'titre',
+                  type: 'string',
+                  title: 'Titre',
+                  description: 'Titre en gris au dessus',
+                },
+                {
+                  name: 'description',
+                  type: 'text',
+                  title: 'Description',
+                  description:
+                    'Description. Ex: DOP: John Doe => DOP = titre, John Doe = description',
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: 'content',
       title: 'Content',
       type: 'array',
@@ -41,6 +75,8 @@ export const post = {
     {
       name: 'excerpt',
       title: 'Excerpt',
+      description:
+        'This ends up on summary pages, on Google, when people share your post in social media.',
       type: 'string',
     },
     {
@@ -51,6 +87,7 @@ export const post = {
         hotspot: true,
       },
       fields: [
+
         {
           name: 'height',
           title: 'Hauteur',

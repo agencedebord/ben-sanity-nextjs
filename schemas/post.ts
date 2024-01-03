@@ -3,6 +3,8 @@ import { format, parseISO } from 'date-fns'
 import { defineField, defineType } from 'sanity'
 
 import authorType from './author'
+import ImageSize from 'lib/utils'
+import { getClient } from 'lib/sanity.client'
 
 /**
  * This file is the schema definition for a post.
@@ -15,7 +17,7 @@ import authorType from './author'
   https://www.sanity.io/docs/schema-types
 
  */
-
+const client = getClient()
 export default defineType({
   name: 'post',
   title: 'Post',
@@ -38,6 +40,11 @@ export default defineType({
         isUnique: (value, context) => context.defaultIsUnique(value, context),
       },
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'contenus',
+      title: 'Contenus',
+      type: 'object',
     }),
     defineField({
       name: 'content',
@@ -70,6 +77,8 @@ export default defineType({
     defineField({
       name: 'excerpt',
       title: 'Excerpt',
+      description:
+        'This ends up on summary pages, on Google, when people share your post in social media, etc.',
       type: 'text',
     }),
     defineField({
