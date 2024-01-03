@@ -17,12 +17,12 @@ import { DefaultDocumentNodeResolver, deskTool } from 'sanity/desk'
 import { unsplashImageAsset } from 'sanity-plugin-asset-source-unsplash'
 import Iframe from 'sanity-plugin-iframe-pane'
 import { previewUrl } from 'sanity-plugin-iframe-pane/preview-url'
+import { media } from 'sanity-plugin-media'
 
 import { schemaTypes } from './schemas/schemaTypes'
 
 const title =
   process.env.NEXT_PUBLIC_SANITY_PROJECT_TITLE || 'Next.js Blog with Sanity.io'
-
 
 export default defineConfig({
   basePath: '/studio',
@@ -51,5 +51,6 @@ export default defineConfig({
     // Vision lets you query your content with GROQ in the studio
     // https://www.sanity.io/docs/the-vision-plugin
     visionTool({ defaultApiVersion: apiVersion }),
+    media(),
   ],
 })
