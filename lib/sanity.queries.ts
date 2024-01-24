@@ -12,7 +12,12 @@ const postFields = groq`
   gallery,
   "slug": slug.current,
   "post_categories": post_categories->name,
-  youtube_url,
+  url,
+  content,
+  dop,
+  production,
+  interpretation,
+  synopsis,
   "director": director->{name, picture},
   "author": author->{name, picture},
 `
@@ -71,11 +76,9 @@ export const indexQuery = groq`
 export const postAndMoreStoriesQuery = groq`
 {
   "post": *[_type == "post" && slug.current == $slug] | order(_updatedAt desc) [0] {
-    content,
     ${postFields}
   },
   "morePosts": *[_type == "post" && slug.current != $slug] | order(date desc, _updatedAt desc) [0...2] {
-    content,
     ${postFields}
   }
 }`
@@ -115,8 +118,12 @@ export interface Post {
   content?: any
   gallery?: any
   director?: string
-  youtube_url?: string
+  url?: string
   post_categories?: string
+  dop?: string
+  production?: string
+  interpretation?: string
+  synopsis?: string
 }
 
 export interface Settings {

@@ -1,4 +1,5 @@
 import { PlayIcon } from "@sanity/icons";
+import { description } from 'lib/demo.data'
 
 export const post = {
   name: 'post',
@@ -34,14 +35,35 @@ export const post = {
     },
     {
       name: 'content',
-      title: 'Content',
+      title: 'Informations générales',
       type: 'array',
       of: [{ type: 'block' }],
     },
     {
+      name: 'dop',
+      title: 'DOP',
+      type: 'string',
+    },
+    {
+      name: 'production',
+      title: 'Production',
+      type: 'string',
+    },
+    {
+      name: 'interpretation',
+      title: 'Interpretation',
+      type: 'string',
+    },
+    {
+      name: 'synopsis',
+      title: 'Synopsis',
+      type: 'text',
+    },
+    {
       name: 'excerpt',
       title: 'Excerpt',
-      type: 'string',
+      description: 'Extrait court du projet',
+      type: 'text',
     },
     {
       name: 'coverImage',
@@ -52,24 +74,16 @@ export const post = {
       },
       fields: [
         {
-          name: 'height',
-          title: 'Hauteur',
-          type: 'number',
-          placeholder: '1000',
-          initialValue: () => 1000,
-        },
-        {
-          name: 'width',
-          title: 'Largeur',
-          type: 'number',
-          initialValue: () => 2000,
-          placeholder: '2000',
+          name: 'ratio',
+          title: 'Ratio',
+          type: 'reference',
+          to: [{ type: 'ratio' }],
         },
       ],
     },
     {
-      name: 'youtube_url',
-      title: 'Youtube URL',
+      name: 'url',
+      title: 'URL du projet (Netflix, Youtube, Vimeo, etc.)',
       type: 'string',
     },
     {
@@ -85,20 +99,29 @@ export const post = {
     },
     {
       name: 'year',
-      title: 'Year',
+      title: 'Année',
       type: 'string',
     },
     {
       name: 'director',
-      title: 'Director',
+      title: 'Directeur',
       type: 'reference',
       to: [{ type: 'director' }],
     },
     {
       name: 'post_categories',
-      title: 'Projects categories',
+      title: 'Categorie du projet',
       type: 'reference',
       to: [{ type: 'post_categories' }],
     },
+    // {
+    //   name: 'post_categories',
+    //   title: 'Categorie du projet 2',
+    //   type: 'array',
+    //   of: [{ type: 'reference', to: [{ type: 'post_categories' }] }],
+    //   options: {
+    //     layout: 'tags',
+    //   },
+    // },
   ],
 }

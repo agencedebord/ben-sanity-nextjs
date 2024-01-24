@@ -40,7 +40,7 @@ export default function AllProjectCategoriesRoute(props) {
         <Container>
           <BlogHeader settings={settings} level={2} menuItems={menu} />
           <h2 className="mt-2 mb-10 font-bold text-4xl">
-            Projects in {category}
+            {category}
           </h2>
           {posts?.length > 0 && <MoreStories posts={posts} />}
           <Footer menuItems={footerMenu} settings={settings} />

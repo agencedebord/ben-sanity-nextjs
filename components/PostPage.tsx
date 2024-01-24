@@ -25,7 +25,15 @@ export interface PostPageProps {
 const NO_POSTS: Post[] = []
 
 export default function PostPage(props: PostPageProps) {
-  const { preview, loading, morePosts = NO_POSTS, post, settings, menu, footerMenu } = props
+  const {
+    preview,
+    loading,
+    morePosts = NO_POSTS,
+    post,
+    settings,
+    menu,
+    footerMenu,
+  } = props
   const { site_title } = settings || {}
 
   const slug = post?.slug
@@ -34,6 +42,7 @@ export default function PostPage(props: PostPageProps) {
     notFound()
   }
 
+  console.log('post', post)
   return (
     <>
       <PostPageHead settings={settings} post={post} />
@@ -55,10 +64,14 @@ export default function PostPage(props: PostPageProps) {
                 />
                 <PostBody
                   content={post.content}
+                  dop={post.dop}
+                  production={post.production}
+                  interpretation={post.interpretation}
+                  synopsis={post.synopsis}
                   director={post.director}
                   date={post.date}
                   post_categories={post.post_categories}
-                  youtube_url={post.youtube_url}
+                  url={post.url}
                 />
               </article>
               <SectionSeparator />
