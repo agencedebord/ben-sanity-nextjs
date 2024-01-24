@@ -15,6 +15,7 @@ import {
 import styles from './PostBody.module.css'
 import PostInfos from './PostInfos'
 import { SanityImage } from './SanityImage'
+import { Subtitle } from './Subtitle'
 
 const myPortableTextComponents: Partial<PortableTextReactComponents> = {
   types: {
@@ -29,16 +30,29 @@ export default function PostBody({
   director,
   date,
   post_categories,
-  youtube_url,
+  url,
+  dop,
+  production,
+  interpretation,
+  synopsis,
 }) {
+  const commonClasses = "bg-slate-50 rounded-lg p-4" 
   return (
-    <div className={`grid lg:grid-cols-2 gap-10 mt-5`}>
-      <PortableText value={content} />
+    <div className={`mt-5`}>
+      <div className={`${commonClasses}`}>
+        <Subtitle text="Informations générales" />
+        <PortableText value={content} />
+      </div>
       <PostInfos
+        commonClasses={commonClasses}
         director={director}
         date={date}
         post_categories={post_categories}
-        youtube_url={youtube_url}
+        url={url}
+        dop={dop}
+        production={production}
+        interpretation={interpretation}
+        synopsis={synopsis}
       />
     </div>
   )
