@@ -18,7 +18,7 @@ export default function PostInfos({
   synopsis,
   commonClasses,
 }) {
-  console.log(post_categories)
+
   return (
     <div className="mt-4 gap-3 grid lg:grid-cols-2 grid-cols-1">
       <div className={`${commonClasses}`}>
