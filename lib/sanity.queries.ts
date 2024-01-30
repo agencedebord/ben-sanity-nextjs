@@ -10,7 +10,7 @@ const postFields = groq`
   excerpt,
   "coverImage": coverImage{asset, ratio->{name}},
   gallery,
-  "slug": slug.current,
+  slug,
   "post_categories": post_categories->name,
   url,
   content,
@@ -75,26 +75,26 @@ export const indexQuery = groq`
 
 export const postAndMoreStoriesQuery = groq`
 {
-  "post": *[_type == "post" && slug.current == $slug] | order(_updatedAt desc) [0] {
+  "post": *[_type == "post" && slug == $slug] | order(_updatedAt desc) [0] {
     ${postFields}
   },
-  "morePosts": *[_type == "post" && slug.current != $slug] | order(date desc, _updatedAt desc) [0...2] {
+  "morePosts": *[_type == "post" && slug != $slug] | order(date desc, _updatedAt desc) [0...2] {
     ${postFields}
   }
 }`
 
 export const postSlugsQuery = groq`
-*[_type == "post" && defined(slug.current)][].slug.current
+*[_type == "post" && defined(slug)][].slug
 `
 export const postCategoriesQuery = groq`*[_type == "post_categories"]`
 
 export const projectBySlugQuery = groq`
-*[_type == "post" && slug.current == $slug][0] {
+*[_type == "post" && slug == $slug][0] {
   ${postFields}
 }
 `
 export const pageBySlugQuery = groq`
-*[_type == "page" && slug.current == $slug][0] {
+*[_type == "page" && slug == $slug][0] {
   ${postFields}
 }
 `

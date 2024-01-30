@@ -113,7 +113,7 @@ async function queryStaleRoutes(
 }
 
 async function _queryAllRoutes(client: SanityClient): Promise<string[]> {
-  return await client.fetch(groq`*[_type == "post"].slug.current`)
+  return await client.fetch(groq`*[_type == "post"].slug`)
 }
 
 async function queryAllRoutes(client: SanityClient): Promise<StaleRoute[]> {
@@ -127,7 +127,7 @@ async function mergeWithMoreStories(
   slugs: string[],
 ): Promise<string[]> {
   const moreStories = await client.fetch(
-    groq`*[_type == "post"] | order(date desc, _updatedAt desc) [0...3].slug.current`,
+    groq`*[_type == "post"] | order(date desc, _updatedAt desc) [0...3].slug`,
   )
   if (slugs.some((slug) => moreStories.includes(slug))) {
     const allSlugs = await _queryAllRoutes(client)
@@ -143,7 +143,7 @@ async function queryStaleAuthorRoutes(
 ): Promise<StaleRoute[]> {
   let slugs = await client.fetch(
     groq`*[_type == "author" && _id == $id] {
-    "slug": *[_type == "post" && references(^._id)].slug.current
+    "slug": *[_type == "post" && references(^._id)].slug
   }["slug"][]`,
     { id },
   )
@@ -161,7 +161,7 @@ async function queryStalePostRoutes(
   id: string,
 ): Promise<StaleRoute[]> {
   let slugs = await client.fetch(
-    groq`*[_type == "post" && _id == $id].slug.current`,
+    groq`*[_type == "post" && _id == $id].slug`,
     { id },
   )
 

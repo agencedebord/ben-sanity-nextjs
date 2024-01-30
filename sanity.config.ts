@@ -20,6 +20,7 @@ import { previewUrl } from 'sanity-plugin-iframe-pane/preview-url'
 import { media } from 'sanity-plugin-media'
 
 import { schemaTypes } from './schemas/schemaTypes'
+import { AutoGenerateSlug } from 'lib/utils'
 
 const title =
   process.env.NEXT_PUBLIC_SANITY_PROJECT_TITLE || 'Next.js Blog with Sanity.io'
@@ -54,4 +55,11 @@ export default defineConfig({
     // https://www.sanity.io/plugins/sanity-plugin-media
     media(),
   ],
+  document: {
+    actions: (prev, context) => {
+      // Only add the action for documents of type "movie"
+      // for other types return the current array of actions as is
+      return context.schemaType === 'post' ? [AutoGenerateSlug, ...prev] : prev
+    },
+  },
 })
