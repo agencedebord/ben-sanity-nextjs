@@ -13,6 +13,7 @@ export default function PostPreview({
   slug,
   post_categories,
 }: Omit<Post, '_id'>) {
+
   return (
     <div className="postPreview">
       <div className="mb-5">

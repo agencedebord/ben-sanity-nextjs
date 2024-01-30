@@ -20,6 +20,7 @@ export const header = {
       name: 'navId',
       type: 'slug',
       title: 'Navigation Id',
+      hidden: true,
     },
     {
       title: 'Page navigation',

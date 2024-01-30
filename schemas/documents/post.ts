@@ -14,6 +14,18 @@ export const post = {
       validation: (Rule) => Rule.required(),
     },
     {
+      name: 'post_categories',
+      title: 'Categorie du projet',
+      type: 'reference',
+      to: [{ type: 'post_categories' }],
+    },
+    {
+      name: 'slug',
+      title: 'Slug',
+      type: 'string',
+      hidden: true,
+    },
+    {
       name: 'meta_title',
       title: 'Meta title',
       type: 'string',
@@ -22,16 +34,6 @@ export const post = {
       name: 'meta_description',
       title: 'Meta description',
       type: 'string',
-    },
-    {
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      options: {
-        source: 'title',
-        maxLength: 96,
-      },
-      validation: (Rule) => Rule.required(),
     },
     {
       name: 'content',
@@ -120,12 +122,7 @@ export const post = {
       type: 'reference',
       to: [{ type: 'director' }],
     },
-    {
-      name: 'post_categories',
-      title: 'Categorie du projet',
-      type: 'reference',
-      to: [{ type: 'post_categories' }],
-    },
+
     // {
     //   name: 'post_categories',
     //   title: 'Categorie du projet 2',
