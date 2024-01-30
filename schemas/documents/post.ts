@@ -72,12 +72,24 @@ export const post = {
       options: {
         hotspot: true,
       },
+
       fields: [
         {
           name: 'ratio',
           title: 'Ratio',
           type: 'reference',
           to: [{ type: 'ratio' }],
+          // type: 'string',
+          // options: {
+          //   list: {
+          //     title: 'Ratio',
+          //     name: 'ratio',
+          //     type: 'reference',
+          //     to: [{ type: 'ratio' }],
+          //   },
+          //   layout: 'radio',
+          //   direction: 'horizontal',
+          // },
         },
       ],
     },

@@ -14,7 +14,7 @@ export default function PostPreview({
   post_categories,
 }: Omit<Post, '_id'>) {
   return (
-    <div>
+    <div className="postPreview">
       <div className="mb-5">
         <CoverImage
           slug={slug}

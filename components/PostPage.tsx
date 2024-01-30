@@ -42,7 +42,7 @@ export default function PostPage(props: PostPageProps) {
     notFound()
   }
 
-  console.log('post', post)
+
   return (
     <>
       <PostPageHead settings={settings} post={post} />

@@ -8,7 +8,7 @@ const postFields = groq`
   date,
   _updatedAt,
   excerpt,
-  coverImage,
+  "coverImage": coverImage{asset, ratio->{name}},
   gallery,
   "slug": slug.current,
   "post_categories": post_categories->name,
