@@ -31,10 +31,12 @@ export default function PostBody({
   date,
   post_categories,
   url,
-  dop,
+  urlEmbed,
   production,
   interpretation,
   synopsis,
+  prix,
+  festival
 }) {
   const commonClasses = "bg-slate-50 rounded-lg p-4" 
   return (
@@ -49,10 +51,12 @@ export default function PostBody({
         date={date}
         post_categories={post_categories}
         url={url}
-        dop={dop}
+        urlEmbed={urlEmbed}
         production={production}
         interpretation={interpretation}
         synopsis={synopsis}
+        prix={prix}
+        festival={festival}
       />
     </div>
   )

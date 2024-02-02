@@ -64,7 +64,6 @@ export default function PostPage(props: PostPageProps) {
                 />
                 <PostBody
                   content={post.content}
-                  dop={post.dop}
                   production={post.production}
                   interpretation={post.interpretation}
                   synopsis={post.synopsis}
@@ -72,6 +71,9 @@ export default function PostPage(props: PostPageProps) {
                   date={post.date}
                   post_categories={post.post_categories}
                   url={post.url}
+                  urlEmbed={post.urlEmbed}
+                  prix={post.prix}
+                  festival={post.festival}
                 />
               </article>
               <SectionSeparator />

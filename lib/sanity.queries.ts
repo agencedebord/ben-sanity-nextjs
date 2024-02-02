@@ -13,8 +13,10 @@ const postFields = groq`
   slug,
   "post_categories": post_categories->name,
   url,
+  urlEmbed,
   content,
-  dop,
+  prix,
+  festival,
   production,
   interpretation,
   synopsis,
@@ -119,11 +121,13 @@ export interface Post {
   gallery?: any
   director?: string
   url?: string
+  urlEmbed?: string
   post_categories?: string
-  dop?: string
   production?: string
   interpretation?: string
   synopsis?: string
+  prix?: string
+  festival?: string
 }
 
 export interface Settings {

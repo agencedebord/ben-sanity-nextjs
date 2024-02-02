@@ -13,28 +13,14 @@ export const post = {
       type: 'string',
       validation: (Rule) => Rule.required(),
     },
-    {
-      name: 'post_categories',
-      title: 'Categorie du projet',
-      type: 'reference',
-      to: [{ type: 'post_categories' }],
-    },
+
     {
       name: 'slug',
       title: 'Slug',
       type: 'string',
       hidden: true,
     },
-    {
-      name: 'meta_title',
-      title: 'Meta title',
-      type: 'string',
-    },
-    {
-      name: 'meta_description',
-      title: 'Meta description',
-      type: 'string',
-    },
+    
     {
       name: 'content',
       title: 'Informations générales',
@@ -42,14 +28,9 @@ export const post = {
       of: [{ type: 'block' }],
     },
     {
-      name: 'dop',
-      title: 'DOP',
-      type: 'string',
-    },
-    {
-      name: 'production',
-      title: 'Production',
-      type: 'string',
+      name: 'synopsis',
+      title: 'Synopsis',
+      type: 'text',
     },
     {
       name: 'interpretation',
@@ -57,9 +38,41 @@ export const post = {
       type: 'string',
     },
     {
-      name: 'synopsis',
-      title: 'Synopsis',
-      type: 'text',
+      name: 'url',
+      title: 'URL du projet (Netflix, Youtube, Vimeo, etc.)',
+      type: 'string',
+    },
+    {
+      name: 'urlEmbed',
+      title: 'URL embed',
+      type: 'string',
+    },
+    {
+      name: 'post_categories',
+      title: 'Categorie du projet',
+      type: 'reference',
+      to: [{ type: 'post_categories' }],
+    },
+    {
+      name: 'director',
+      title: 'Directeur',
+      type: 'reference',
+      to: [{ type: 'director' }],
+    },
+    {
+      name: 'production',
+      title: 'Production',
+      type: 'string',
+    },
+    {
+      name: 'prix',
+      title: 'Prix',
+      type: 'string',
+    },
+    {
+      name: 'festival',
+      title: 'Festival',
+      type: 'string',
     },
     {
       name: 'excerpt',
@@ -95,11 +108,7 @@ export const post = {
         },
       ],
     },
-    {
-      name: 'url',
-      title: 'URL du projet (Netflix, Youtube, Vimeo, etc.)',
-      type: 'string',
-    },
+
     {
       name: 'gallery',
       title: "Gallerie simple d'images",
@@ -117,20 +126,14 @@ export const post = {
       type: 'string',
     },
     {
-      name: 'director',
-      title: 'Directeur',
-      type: 'reference',
-      to: [{ type: 'director' }],
+      name: 'meta_title',
+      title: 'Meta title',
+      type: 'string',
     },
-
-    // {
-    //   name: 'post_categories',
-    //   title: 'Categorie du projet 2',
-    //   type: 'array',
-    //   of: [{ type: 'reference', to: [{ type: 'post_categories' }] }],
-    //   options: {
-    //     layout: 'tags',
-    //   },
-    // },
+    {
+      name: 'meta_description',
+      title: 'Meta description',
+      type: 'string',
+    },
   ],
 }
