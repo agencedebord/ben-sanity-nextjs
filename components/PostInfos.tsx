@@ -62,7 +62,8 @@ export default function PostInfos({
               <div className="mt-4">
                 <iframe
                   src={urlEmbed}
-                  width="560" height="315"
+                  width="560"
+                  height="315"
                   frameBorder="0"
                   allowFullScreen
                 ></iframe>
@@ -74,16 +75,6 @@ export default function PostInfos({
         )}
       </div>
       <div className="mt-4 gap-3 grid lg:grid-cols-2 grid-cols-1">
-        <div className={`${commonClasses}`}>
-          <Subtitle text="Genre" />
-          <Link
-            className="bg-slate-900 text-white rounded-md p-1 px-3 hover:bg-gray-700"
-            href={`/projects/${post_categories}`}
-          >
-            {post_categories.charAt(0).toUpperCase() + post_categories.slice(1)}
-          </Link>
-        </div>
-
         <div className={`${commonClasses}`}>
           <Subtitle text="Production" />
           <p>{production ?? '/'}</p>
@@ -97,20 +88,10 @@ export default function PostInfos({
             '/'
           )}
         </div>
-        
+
         <div className={`${commonClasses}`}>
-          <Subtitle text="Prix" />
+          <Subtitle text="Prix et festival" />
           <p>{prix ?? '/'}</p>
-        </div>
-
-        <div className={`${commonClasses}`}>
-          <Subtitle text="Festival" />
-          <p>{festival ?? '/'}</p>
-        </div>
-
-        <div className={`${commonClasses}`}>
-          <Subtitle text="Date" />
-          {date ? <Date dateString={date} /> : '/'}
         </div>
       </div>
     </>

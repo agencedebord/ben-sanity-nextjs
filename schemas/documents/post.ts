@@ -20,7 +20,7 @@ export const post = {
       type: 'string',
       hidden: true,
     },
-    
+
     {
       name: 'content',
       title: 'Informations générales',
@@ -41,11 +41,14 @@ export const post = {
       name: 'url',
       title: 'URL du projet (Netflix, Youtube, Vimeo, etc.)',
       type: 'string',
+      description: "Exemple : https://vimeo.com/546886338"
     },
     {
       name: 'urlEmbed',
       title: 'URL embed',
       type: 'string',
+      description:
+        'Exemple : https://player.vimeo.com/video/546886338?h=ec7d0f7d3e (différent du lien vers la vidéo sur le site Vimeo)',
     },
     {
       name: 'post_categories',
@@ -66,12 +69,7 @@ export const post = {
     },
     {
       name: 'prix',
-      title: 'Prix',
-      type: 'string',
-    },
-    {
-      name: 'festival',
-      title: 'Festival',
+      title: 'Prix et festival',
       type: 'string',
     },
     {
@@ -94,17 +92,6 @@ export const post = {
           title: 'Ratio',
           type: 'reference',
           to: [{ type: 'ratio' }],
-          // type: 'string',
-          // options: {
-          //   list: {
-          //     title: 'Ratio',
-          //     name: 'ratio',
-          //     type: 'reference',
-          //     to: [{ type: 'ratio' }],
-          //   },
-          //   layout: 'radio',
-          //   direction: 'horizontal',
-          // },
         },
       ],
     },

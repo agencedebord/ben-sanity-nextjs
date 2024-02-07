@@ -34,17 +34,6 @@ export default function PostPreview({
             {title}
           </Link>
         </h3>
-        {post_categories && (
-          <Link
-            href={`/projects/${post_categories}/`}
-            className="bg-slate-900 text-white rounded-md p-1 px-3 hover:bg-gray-700"
-          >
-            {post_categories.charAt(0).toUpperCase() + post_categories.slice(1)}
-          </Link>
-        )}
-      </div>
-      <div className="mb-4 text-lg">
-        <Date dateString={date} />
       </div>
       {excerpt && <p className="mb-4 text-lg leading-relaxed">{excerpt}</p>}
       {author && <Avatar name={author.name} picture={author.picture} />}

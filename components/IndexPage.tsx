@@ -29,11 +29,7 @@ export default function IndexPage(props: IndexPageProps) {
       <IndexPageHead settings={settings} />
       <Layout preview={preview} loading={loading}>
         <Container>
-          <BlogHeader
-            settings={settings}
-            level={1}
-            menuItems={menu}
-          />
+          <BlogHeader settings={settings} level={1} menuItems={menu} />
           {heroPost && (
             <HeroPost
               title={heroPost.title}
@@ -45,7 +41,7 @@ export default function IndexPage(props: IndexPageProps) {
               post_categories={heroPost.post_categories}
             />
           )}
-          {posts.length > 0 && <MoreStories posts={posts} />}
+          {morePosts.length > 0 && <MoreStories posts={morePosts} />}
           <Footer menuItems={footerMenu} settings={settings} />
         </Container>
       </Layout>

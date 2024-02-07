@@ -16,7 +16,6 @@ const postFields = groq`
   urlEmbed,
   content,
   prix,
-  festival,
   production,
   interpretation,
   synopsis,
