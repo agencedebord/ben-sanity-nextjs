@@ -9,7 +9,7 @@ export const CustomSLider: FC<CustomSLiderProps> = ({ children }) => {
 
   return (
     <div className="embla" ref={emblaRef}>
-      <div className="flex">{children}</div>
+      <div className="flex gap-10">{children}</div>
     </div>
   )
 }
