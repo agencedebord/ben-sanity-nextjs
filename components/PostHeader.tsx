@@ -16,7 +16,6 @@ export default function PostHeader(
     | 'content'
     | 'director'
     | 'post_categories'
-    | 'url'
   >,
 ) {
   const { title, coverImage, date, author, slug, gallery, post_categories } =

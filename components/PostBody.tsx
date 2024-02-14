@@ -28,35 +28,27 @@ const myPortableTextComponents: Partial<PortableTextReactComponents> = {
 export default function PostBody({
   content,
   director,
-  date,
-  post_categories,
-  url,
   urlEmbed,
   production,
   interpretation,
   synopsis,
   prix,
-  festival
 }) {
   const commonClasses = "bg-slate-50 rounded-lg p-4" 
   return (
     <div className={`mt-5`}>
       <div className={`${commonClasses}`}>
-        <Subtitle text="Informations générales" />
+        <Subtitle text="General informations" />
         <PortableText value={content} />
       </div>
       <PostInfos
         commonClasses={commonClasses}
         director={director}
-        date={date}
-        post_categories={post_categories}
-        url={url}
         urlEmbed={urlEmbed}
         production={production}
         interpretation={interpretation}
         synopsis={synopsis}
         prix={prix}
-        festival={festival}
       />
     </div>
   )

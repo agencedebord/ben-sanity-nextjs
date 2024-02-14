@@ -12,7 +12,6 @@ const postFields = groq`
   gallery,
   slug,
   "post_categories": post_categories->name,
-  url,
   urlEmbed,
   content,
   prix,

@@ -68,12 +68,8 @@ export default function PostPage(props: PostPageProps) {
                   interpretation={post.interpretation}
                   synopsis={post.synopsis}
                   director={post.director}
-                  date={post.date}
-                  post_categories={post.post_categories}
-                  url={post.url}
                   urlEmbed={post.urlEmbed}
                   prix={post.prix}
-                  festival={post.festival}
                 />
               </article>
               <SectionSeparator />
