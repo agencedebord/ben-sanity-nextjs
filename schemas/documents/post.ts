@@ -1,5 +1,4 @@
 import { PlayIcon } from "@sanity/icons";
-import { description } from 'lib/demo.data'
 
 export const post = {
   name: 'post',
@@ -13,14 +12,12 @@ export const post = {
       type: 'string',
       validation: (Rule) => Rule.required(),
     },
-
     {
       name: 'slug',
       title: 'Slug',
       type: 'string',
       hidden: true,
     },
-
     {
       name: 'content',
       title: 'Informations générales',
@@ -36,12 +33,6 @@ export const post = {
       name: 'interpretation',
       title: 'Interpretation',
       type: 'string',
-    },
-    {
-      name: 'url',
-      title: 'URL du projet (Netflix, Youtube, Vimeo, etc.)',
-      type: 'string',
-      description: "Exemple : https://vimeo.com/546886338"
     },
     {
       name: 'urlEmbed',
