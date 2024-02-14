@@ -23,14 +23,14 @@ export default function PostHeader(
   return (
     <>
       <PostTitle>{title}</PostTitle>
-      <div className="grid  gap-10">
+      <div className="grid gap-10">
         <div className="h-full">
           <CoverImage
             title={title}
             image={coverImage}
             priority
-            handleViewImage
             post_categories={post_categories}
+            gallery={gallery}
           />
         </div>
         <div className="gallery grid md:grid-cols-3 grid-cols-2  gap-10">
@@ -41,7 +41,7 @@ export default function PostHeader(
                   title={title}
                   image={image}
                   priority
-                  handleViewImage
+                  gallery={gallery}
                 />
               </div>
             ))}
