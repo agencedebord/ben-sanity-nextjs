@@ -19,7 +19,7 @@ export default function HeroPost(
   const { title, coverImage, date, excerpt, author, slug, post_categories } =
     props
   return (
-    <section>
+    <section className='postHero'>
       <div className="mb-8 md:mb-16">
         <CoverImage
           slug={slug}
@@ -27,6 +27,7 @@ export default function HeroPost(
           image={coverImage}
           priority
           post_categories={post_categories}
+          disableGallery
         />
       </div>
       <div className="mb-20 md:mb-28 md:grid md:grid-cols-2 md:gap-x-16 lg:gap-x-8">

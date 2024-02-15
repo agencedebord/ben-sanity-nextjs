@@ -23,6 +23,7 @@ export default function PostPreview({
           image={coverImage}
           priority={false}
           post_categories={post_categories}
+          disableGallery
         />
       </div>
       <div className="flex justify-between items-center">
