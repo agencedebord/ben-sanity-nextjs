@@ -1,11 +1,11 @@
-import useEmblaCarousel from 'embla-carousel-react'
-import React, { FC, ReactNode } from 'react'
+
+import React, { FC, ReactNode, Ref } from 'react'
 
 type CustomSLiderProps = {
   children: ReactNode
+  emblaRef: Ref<HTMLDivElement>
 }
-export const CustomSLider: FC<CustomSLiderProps> = ({ children }) => {
-  const [emblaRef] = useEmblaCarousel()
+export const CustomSLider: FC<CustomSLiderProps> = ({ children, emblaRef }) => {
 
   return (
     <div className="embla" ref={emblaRef}>

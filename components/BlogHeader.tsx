@@ -53,7 +53,7 @@ export default function BlogHeader({
 
   const HeaderComponent = () => {
     return (
-      <header className="fixed top-0 left-1/2 -translate-x-1/2 z-20 p-2 xl:max-w-screen-2xl mx-auto md:px-16 px-5 bg-white w-full">
+      <header className="fixed top-0 left-1/2 -translate-x-1/2 z-20 p-2 xl:max-w-screen-2xl mx-auto px-5 bg-white min-w-full">
         <nav
           className="flex items-center justify-between w-full"
           aria-label="Global"

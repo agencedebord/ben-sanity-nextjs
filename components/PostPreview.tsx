@@ -8,14 +8,13 @@ export default function PostPreview({
   title,
   coverImage,
   date,
-  excerpt,
   author,
   slug,
   post_categories,
 }: Omit<Post, '_id'>) {
 
   return (
-    <div className="postPreview">
+    <div className="postPreview flex flex-col h-auto">
       <div className="mb-5">
         <CoverImage
           slug={slug}
@@ -35,7 +34,6 @@ export default function PostPreview({
           </Link>
         </h3>
       </div>
-      {excerpt && <p className="mb-4 text-lg leading-relaxed">{excerpt}</p>}
       {author && <Avatar name={author.name} picture={author.picture} />}
     </div>
   )
