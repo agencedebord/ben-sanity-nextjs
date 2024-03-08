@@ -7,20 +7,13 @@ import Link from 'next/link'
 export default function HeroPost(
   props: Pick<
     Post,
-    | 'title'
-    | 'coverImage'
-    | 'date'
-    | 'excerpt'
-    | 'author'
-    | 'slug'
-    | 'post_categories'
+    'title' | 'coverImage' | 'date' | 'author' | 'slug' | 'post_categories'
   >,
 ) {
-  const { title, coverImage, date, excerpt, author, slug, post_categories } =
-    props
+  const { title, coverImage, slug, post_categories } = props
   return (
-    <section>
-      <div className="mb-8 md:mb-16">
+    <section className="mt-20">
+      <div className="mb-8 ">
         <CoverImage
           slug={slug}
           title={title}
@@ -29,23 +22,15 @@ export default function HeroPost(
           post_categories={post_categories}
         />
       </div>
-      <div className="mb-20 md:mb-28 md:grid md:grid-cols-2 md:gap-x-16 lg:gap-x-8">
-        <div>
-          <h3 className="mb-4 text-4xl font-bold leading-tight lg:text-6xl">
-            <Link
-              href={`/projects/${post_categories}/${slug}`}
-              className="hover:underline"
-            >
-              {title || 'Untitled'}
-            </Link>
-          </h3>
-        </div>
-        <div>
-          {excerpt && <p className="mb-4 text-lg leading-relaxed">{excerpt}</p>}
-          {author && (
-            <AuthorAvatar name={author.name} picture={author.picture} />
-          )}
-        </div>
+      <div className="mx-auto xl:max-w-screen-2xl">
+        <h3 className="mb-4 text-4xl font-bold leading-tight lg:text-6xl">
+          <Link
+            href={`/projects/${post_categories}/${slug}`}
+            className="hover:underline"
+          >
+            {title || 'Untitled'}
+          </Link>
+        </h3>
       </div>
     </section>
   )

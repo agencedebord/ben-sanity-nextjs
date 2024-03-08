@@ -28,19 +28,18 @@ export default function IndexPage(props: IndexPageProps) {
     <>
       <IndexPageHead settings={settings} />
       <Layout preview={preview} loading={loading}>
+        <BlogHeader settings={settings} level={1} menuItems={menu} />
+        {heroPost && (
+          <HeroPost
+            title={heroPost.title}
+            coverImage={heroPost.coverImage}
+            date={heroPost.date}
+            author={heroPost.author}
+            slug={heroPost.slug}
+            post_categories={heroPost.post_categories}
+          />
+        )}
         <Container>
-          <BlogHeader settings={settings} level={1} menuItems={menu} />
-          {heroPost && (
-            <HeroPost
-              title={heroPost.title}
-              coverImage={heroPost.coverImage}
-              date={heroPost.date}
-              author={heroPost.author}
-              slug={heroPost.slug}
-              excerpt={heroPost.excerpt}
-              post_categories={heroPost.post_categories}
-            />
-          )}
           {morePosts.length > 0 && <MoreStories posts={morePosts} />}
           <Footer menuItems={footerMenu} settings={settings} />
         </Container>

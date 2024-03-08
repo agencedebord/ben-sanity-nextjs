@@ -4,7 +4,7 @@ import type { Post } from 'lib/sanity.queries'
 export default function MoreStories({ posts }: { posts: Post[] }) {
   return (
     <section>
-      <div className="mb-32 grid grid-cols-1 gap-y-20 md:grid-cols-2 md:gap-x-16 md:gap-y-32 lg:gap-x-32">
+      <div className="mb-32 columns-1 md:columns-2 gap-10">
         {posts.map((post) => (
           <PostPreview
             key={post._id}
@@ -13,7 +13,6 @@ export default function MoreStories({ posts }: { posts: Post[] }) {
             date={post.date}
             author={post.author}
             slug={post.slug}
-            excerpt={post.excerpt}
             post_categories={post.post_categories}
           />
         ))}

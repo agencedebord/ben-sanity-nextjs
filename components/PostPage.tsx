@@ -53,7 +53,7 @@ export default function PostPage(props: PostPageProps) {
             <PostTitle>Loading…</PostTitle>
           ) : (
             <>
-              <article>
+              <article className="mt-28">
                 <PostHeader
                   title={post.title}
                   coverImage={post.coverImage}

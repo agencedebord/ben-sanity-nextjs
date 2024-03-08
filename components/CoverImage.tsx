@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { CustomSLider } from './Slider'
+import useEmblaCarousel from 'embla-carousel-react'
 
 interface CoverImageProps {
   title: string
@@ -11,6 +12,7 @@ interface CoverImageProps {
   priority?: boolean
   post_categories?: string
   gallery?: any
+  galleryIndex?: number
 }
 
 export default function CoverImage(props: CoverImageProps) {
@@ -21,20 +23,24 @@ export default function CoverImage(props: CoverImageProps) {
     priority,
     post_categories,
     gallery,
+    galleryIndex,
   } = props
   const [viewCarousel, setViewCarousel] = useState(false)
 
   const sourceWidth = 2000
   const sourceHeight = 857
+  const [emblaRef, emblaApi] = useEmblaCarousel()
+
+  emblaApi?.scrollTo(galleryIndex)
 
   const image = source?.asset?._ref ? (
     <div className="group h-full overflow-hidden">
       {viewCarousel && (
         <div className="h-screen w-screen p-40 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-black/75 flex items-center justify-center">
-          <CustomSLider>
-            {gallery?.images?.map((image) => (
+          <CustomSLider emblaRef={emblaRef}>
+            {gallery?.map((image, index) => (
               <Image
-                key={image._key}
+                key={image._key ?? index}
                 className="max-h-[70vh]"
                 width={sourceWidth}
                 height={sourceHeight}
