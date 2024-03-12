@@ -16,17 +16,8 @@ import postType from 'schemas/post'
 import AuthorAvatarPreviewPane from './AuthorAvatarPreviewPane'
 
 // Customise this function to show the correct URL based on the current document
-async function getProjectPreviewUrl(doc: SanityDocument) {
-  const client = getClient()
-  const post = await client.fetch(projectCategoryByRefQuery, {
-    slug: doc.slug,
-  })
-  return doc?.slug ? `/projects/${post.post_categories}/${doc.slug}` : ``
-}
-function getPagePreviewUrl(doc: any) {
-  return doc?.slug?.current
-    ? `/${doc.slug?.current === 'home' ? '' : doc?.slug?.current}`
-    : ``
+function getPreviewUrl(slug: string, type: string) {
+  return `${DRAFT_MODE_ROUTE}?type=${type}&slug=${slug}&secret=${process.env.SANITY_PREVIEW_SECRET}`
 }
 
 export const previewDocumentNode = (): DefaultDocumentNodeResolver => {
@@ -51,7 +42,7 @@ export const previewDocumentNode = (): DefaultDocumentNodeResolver => {
           S.view
             .component(Iframe)
             .options({
-              url: (doc: SanityDocument) => getProjectPreviewUrl(doc),
+              url: (doc: any) => getPreviewUrl(doc?.slug, 'post'),
             })
             .title('Preview'),
         ])
@@ -61,7 +52,7 @@ export const previewDocumentNode = (): DefaultDocumentNodeResolver => {
           S.view
             .component(Iframe)
             .options({
-              url: (doc: SanityDocument) => getPagePreviewUrl(doc),
+              url: (doc: any) => getPreviewUrl(doc?.slug?.current, 'page'),
             })
             .title('Preview'),
         ])
