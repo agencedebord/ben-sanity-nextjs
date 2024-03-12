@@ -22,7 +22,7 @@ const postFields = groq`
   "author": author->{name, picture},
 `
 export const posts = groq`*[_type == "navigation"]{
-  mainNav[]->{ 
+  mainNav[]->{
   _id,
   slug,
   title
@@ -30,25 +30,25 @@ export const posts = groq`*[_type == "navigation"]{
 }`
 
 export const navigationQuery = groq`*[_type == "navigation" && title == "Menu principal"] {
-  pageNav[]->{ 
+  pageNav[]->{
   _id,
   slug,
   title,
   "file": PDF_file.asset->url
   },
   mainNav[]->{
-    _id, 
+    _id,
     name,
   }
 }`
 export const footerNavigationQuery = groq`*[_type == "navigation" && title == "Menu footer"] {
-  pageNav[]->{ 
+  pageNav[]->{
   _id,
   slug,
   title
   },
   mainNav[]->{
-    _id, 
+    _id,
     name,
   }
 }`
@@ -65,7 +65,11 @@ export const cvQuery = groq`*[_type == "page" && title == "CV"]{
 }`
 export const allPosts = groq`*[_type == "post"]`
 
-export const settingsQuery = groq`*[_type == "settings"][0]`
+export const settingsQuery = groq`*[_type == "settings"][0]{
+    "file": PDF_file.asset->url,
+    vimeo_url, phone2, phone, email, address, imbd, site_subtitle, site_title, description
+  }
+`
 export const legalNoticeQuery = groq`*[_type == "page" && title == "Legal notice"]`
 
 export const indexQuery = groq`
@@ -93,8 +97,13 @@ export const projectBySlugQuery = groq`
   ${postFields}
 }
 `
+export const projectCategoryByRefQuery = groq`
+*[_type == "post" && slug == $slug][0] {
+  "post_categories": post_categories->name,
+}
+`
 export const pageBySlugQuery = groq`
-*[_type == "page" && slug == $slug][0] {
+*[_type == "page" && slug.current == $slug][0] {
   ${postFields}
 }
 `
@@ -136,7 +145,6 @@ export interface Settings {
   phone2?: string
   address?: string
   description?: string
-  
 }
 
 export interface Menu {

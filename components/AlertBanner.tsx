@@ -23,14 +23,14 @@ export default function Alert({
     <div
       className={`${
         loading ? 'animate-pulse' : ''
-      } border-b border-accent-7 bg-accent-7 text-white`}
+      } border-accent-7 bg-accent-7 fixed bottom-5 left-0 z-50 max-h-max w-full border-b text-white`}
     >
       <Container>
         <div className="py-2 text-center text-sm">
           {'Previewing drafts. '}
           <a
             href="/api/disable-draft"
-            className="underline transition-colors duration-200 hover:text-cyan"
+            className="hover:text-cyan underline transition-colors duration-200"
           >
             Back to published
           </a>

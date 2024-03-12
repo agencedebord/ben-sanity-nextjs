@@ -1,20 +1,20 @@
 import { apiVersion, dataset, projectId, useCdn } from 'lib/sanity.api'
 import {
+  CV,
+  cvQuery,
+  footerNavigationQuery,
   indexQuery,
+  LegalNotice,
+  legalNoticeQuery,
   Menu,
   navigationQuery,
+  pageBySlugQuery,
   type Post,
   postAndMoreStoriesQuery,
-  pageBySlugQuery,
+  postCategoriesQuery,
   postSlugsQuery,
   type Settings,
   settingsQuery,
-  CV,
-  cvQuery,
-  postCategoriesQuery,
-  footerNavigationQuery,
-  LegalNotice,
-  legalNoticeQuery,
 } from 'lib/sanity.queries'
 import { createClient, type SanityClient } from 'next-sanity'
 

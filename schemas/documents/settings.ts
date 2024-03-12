@@ -1,4 +1,4 @@
-import { CogIcon } from "@sanity/icons";
+import { CogIcon } from '@sanity/icons'
 
 export const settings = {
   name: 'settings',
@@ -48,6 +48,21 @@ export const settings = {
       name: 'address',
       title: 'Address',
       type: 'string',
+    },
+    {
+      name: 'vimeo_url',
+      title: 'URL Vimeo',
+      type: 'string',
+    },
+    {
+      name: 'imbd',
+      title: 'URL IMBD',
+      type: 'string',
+    },
+    {
+      name: 'PDF_file',
+      title: 'PDF file',
+      type: 'file',
     },
   ],
 }
