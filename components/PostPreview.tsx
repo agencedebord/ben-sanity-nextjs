@@ -12,10 +12,9 @@ export default function PostPreview({
   slug,
   post_categories,
 }: Omit<Post, '_id'>) {
-
   return (
-    <div className="postPreview flex flex-col h-auto">
-      <div className="mb-5">
+    <div className="postPreview flex h-auto flex-col">
+      <div className="mb-1">
         <CoverImage
           slug={slug}
           title={title}
@@ -24,8 +23,8 @@ export default function PostPreview({
           post_categories={post_categories}
         />
       </div>
-      <div className="flex justify-between items-center">
-        <h3 className="mb-3 text-3xl font-bold leading-snug">
+      <div className="flex items-center justify-between">
+        <h3 className="mb-7 text-2xl font-bold leading-snug">
           <Link
             href={`/projects/${post_categories}/${slug}`}
             className="hover:underline"

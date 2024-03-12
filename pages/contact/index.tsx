@@ -2,6 +2,7 @@ import Container from 'components/BlogContainer'
 import BlogHeader from 'components/BlogHeader'
 import Layout from 'components/BlogLayout'
 import { Footer } from 'components/Footer'
+import IndexPageHead from 'components/IndexPageHead'
 import { description } from 'lib/demo.data'
 import { readToken } from 'lib/sanity.api'
 import {
@@ -15,7 +16,6 @@ import { Settings } from 'lib/sanity.queries'
 import { GetStaticProps } from 'next'
 
 import Contact from '../../components/Contact'
-import IndexPageHead from 'components/IndexPageHead'
 
 interface Props {
   menu: Menu

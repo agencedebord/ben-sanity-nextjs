@@ -13,7 +13,7 @@ export default function HeroPost(
   const { title, coverImage, slug, post_categories } = props
   return (
     <section className="mt-20">
-      <div className="mb-8 ">
+      <div className="mb-2">
         <CoverImage
           slug={slug}
           title={title}
@@ -23,7 +23,7 @@ export default function HeroPost(
         />
       </div>
       <div className="mx-auto xl:max-w-screen-2xl">
-        <h3 className="mb-4 text-4xl font-bold leading-tight lg:text-6xl">
+        <h3 className="mb-8 text-3xl font-bold leading-tight">
           <Link
             href={`/projects/${post_categories}/${slug}`}
             className="hover:underline"

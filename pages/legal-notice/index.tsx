@@ -2,6 +2,7 @@ import Container from 'components/BlogContainer'
 import BlogHeader from 'components/BlogHeader'
 import Layout from 'components/BlogLayout'
 import { Footer } from 'components/Footer'
+import IndexPageHead from 'components/IndexPageHead'
 import PostTitle from 'components/PostTitle'
 import { readToken } from 'lib/sanity.api'
 import {
@@ -15,7 +16,6 @@ import { LegalNotice, Menu, Settings } from 'lib/sanity.queries'
 import { GetStaticProps } from 'next'
 
 import Contact from '../../components/Contact'
-import IndexPageHead from 'components/IndexPageHead'
 
 interface Props {
   menu: Menu
@@ -44,17 +44,17 @@ export default function IndexPage(props: Props) {
         <Container>
           <BlogHeader settings={settings} level={1} menuItems={menu} />
           <div className="mb-20">
-            <h1 className="text-5xl font-bold mb-5">Legal notice</h1>
+            <h1 className="mb-5 text-5xl font-bold">Legal notice</h1>
             <div>
               {legalNoticeContent[0]?.content.map((content, index: number) => (
                 <div
                   className={
                     content.style === 'h1'
-                      ? 'text-3xl font-bold mb-5'
+                      ? 'mb-5 text-3xl font-bold'
                       : content.style === 'h2'
-                      ? 'text-2xl font-bold mb-5'
+                      ? 'mb-5 text-2xl font-bold'
                       : content.style === 'h3'
-                      ? 'text-1xl font-bold mb-5'
+                      ? 'text-1xl mb-5 font-bold'
                       : ''
                   }
                   key={index}

@@ -1,3 +1,3 @@
 export default function BlogContainer({ children }) {
-  return <div className="xl:max-w-screen-2xl mx-auto mt-10">{children}</div>
+  return <div className="mx-auto xl:max-w-screen-2xl">{children}</div>
 }

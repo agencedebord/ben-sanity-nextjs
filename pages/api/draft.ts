@@ -8,7 +8,6 @@ import {
 import { pageBySlugQuery, projectBySlugQuery } from 'lib/sanity.queries'
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { createClient } from 'next-sanity'
-import { isValidSecret } from 'sanity-plugin-iframe-pane/is-valid-secret'
 
 type StaleRoute =
   | '/'
@@ -46,16 +45,6 @@ export default async function preview(
   }
   const client = _client.withConfig({ token })
 
-  // Ensure the actor attempting to start Draft Mode is allowed to do so
-  const validSecret = await isValidSecret(
-    client,
-    previewSecretId,
-    Array.isArray(req.query.secret) ? req.query.secret[0] : req.query.secret,
-  )
-  if (!validSecret) {
-    return res.status(401).send('Invalid secret')
-  }
-
   // If no slug is provided open preview mode on the frontpage
   if (!req.query.slug) {
     return redirectToPreview(res, '/')
@@ -87,7 +76,7 @@ export default async function preview(
       path = `/projects/${post.post_categories}/${post.slug}`
       break
     case 'page':
-      path = `/${post.slug !== 'home' ? post.slug : ''}`
+      path = `/${post.slug.current !== 'home' ? post.slug.current : ''}`
       break
   }
 

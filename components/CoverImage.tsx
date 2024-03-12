@@ -1,9 +1,10 @@
+import useEmblaCarousel from 'embla-carousel-react'
 import { urlForImage } from 'lib/sanity.image'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
+
 import { CustomSLider } from './Slider'
-import useEmblaCarousel from 'embla-carousel-react'
 
 interface CoverImageProps {
   title: string
