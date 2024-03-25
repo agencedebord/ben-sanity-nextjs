@@ -37,8 +37,8 @@ export default function CoverImage(props: CoverImageProps) {
   const image = source?.asset?._ref ? (
     <div className="group h-full overflow-hidden">
       {viewCarousel && (
-        <div className="h-screen w-screen p-40 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-black/75 flex items-center justify-center">
-          <CustomSLider emblaRef={emblaRef}>
+        <div className="fixed left-1/2 top-1/2 z-50 flex h-screen w-screen -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-black/75 p-40">
+          <CustomSLider emblaRef={emblaRef} emblaApi={emblaApi}>
             {gallery?.map((image, index) => (
               <Image
                 key={image._key ?? index}
@@ -56,14 +56,14 @@ export default function CoverImage(props: CoverImageProps) {
           </CustomSLider>
           <div
             onClick={() => setViewCarousel(false)}
-            className="text-white hover:bg-white hover:text-black transition-all duration-300 font-medium text-3xl absolute right-10 cursor-pointer top-10 rounded-full border-2 border-white w-12 h-12 flex justify-center items-center"
+            className="absolute right-10 top-10 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 border-white text-3xl font-medium text-white transition-all duration-300 hover:bg-white hover:text-black"
           >
             &#10005;
           </div>
         </div>
       )}
       <Image
-        className="w-full h-auto shadow-lg group-hover:shadow-2xl transition-all duration-300 group-hover:opacity-75 cursor-pointer"
+        className="h-auto w-full cursor-pointer shadow-lg transition-all duration-300 group-hover:opacity-75 group-hover:shadow-2xl"
         width={sourceWidth}
         height={sourceHeight}
         onClick={() => setViewCarousel(true)}
