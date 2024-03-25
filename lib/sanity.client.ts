@@ -15,6 +15,8 @@ import {
   postSlugsQuery,
   type Settings,
   settingsQuery,
+  Page,
+  allPages,
 } from 'lib/sanity.queries'
 import { createClient, type SanityClient } from 'next-sanity'
 
@@ -53,7 +55,9 @@ export async function getCV(client: SanityClient): Promise<CV> {
 export async function getMenu(client: SanityClient): Promise<Menu> {
   return (await client.fetch(navigationQuery)) || {}
 }
-export async function getLegalNotice(client: SanityClient): Promise<LegalNotice> {
+export async function getLegalNotice(
+  client: SanityClient,
+): Promise<LegalNotice> {
   return (await client.fetch(legalNoticeQuery)) || {}
 }
 export async function getFooterMenu(client: SanityClient): Promise<Menu> {
@@ -68,6 +72,11 @@ export async function getAllPostsSlugs(): Promise<Pick<Post, 'slug'>[]> {
   const client = getClient()
   const slugs = (await client.fetch<string[]>(postSlugsQuery)) || []
   return slugs.map((slug) => ({ slug }))
+}
+export async function getAllPageSlugs(): Promise<Pick<Page, 'slug'>[]> {
+  const client = getClient()
+  const pages = (await client.fetch(allPages)) || []
+  return pages.map((page) => page.slug?.current)
 }
 export async function getAllPostsCategories(): Promise<
   Pick<Post, 'post_categories'>[]

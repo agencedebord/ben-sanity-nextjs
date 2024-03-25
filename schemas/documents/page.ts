@@ -67,16 +67,16 @@ export const page = {
               type: 'text',
               name: 'alt',
               title: 'Alternative text',
-              description: `Some of your visitors cannot see images, 
-                be they blind, color-blind, low-sighted; 
-                alternative text is of great help for those 
-                people that can rely on it to have a good idea of 
+              description: `Some of your visitors cannot see images,
+                be they blind, color-blind, low-sighted;
+                alternative text is of great help for those
+                people that can rely on it to have a good idea of
                 what\'s on your page.`,
             },
           ],
         },
       ],
-      hidden: ({ document }) => !document?.content,
+      hidden: ({ document }) => !document?.content_boolean,
     },
     {
       title: 'Do you want to display posts?',
