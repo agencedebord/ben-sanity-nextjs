@@ -1,4 +1,5 @@
 import AuthorAvatar from './AuthorAvatar'
+import { PortableText } from '@portabletext/react'
 import { Subtitle } from './Subtitle'
 
 export default function PostInfos({
@@ -6,19 +7,14 @@ export default function PostInfos({
   production,
   interpretation,
   synopsis,
-  commonClasses,
   urlEmbed,
   prix,
+  generalInformations,
 }) {
+  const commonClasses = 'bg-slate-50 rounded-lg p-4'
   const displayInfo = (info: string) => (info?.length > 1 ? true : false)
   return (
     <>
-      {displayInfo(synopsis) && (
-        <div className={`mt-4 ${commonClasses}`}>
-          <Subtitle text="Synopsis" />
-          <p>{synopsis}</p>
-        </div>
-      )}
       {displayInfo(urlEmbed) && (
         <div className={`${commonClasses} mt-4`}>
           <div className="flex flex-col">
@@ -34,6 +30,19 @@ export default function PostInfos({
           </div>
         </div>
       )}
+      {displayInfo(generalInformations) && (
+        <div className={`${commonClasses}`}>
+          <Subtitle text="General informations" />
+          <PortableText value={generalInformations} />
+        </div>
+      )}
+      {displayInfo(synopsis) && (
+        <div className={`mt-4 ${commonClasses}`}>
+          <Subtitle text="Synopsis" />
+          <p>{synopsis}</p>
+        </div>
+      )}
+
       <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
         {displayInfo(director?.name) && (
           <div className={`${commonClasses}`}>
