@@ -1,4 +1,3 @@
-import { useForm, ValidationError } from '@formspree/react'
 import Link from 'next/link'
 import React from 'react'
 
@@ -30,7 +29,7 @@ const ContactForm = ({ infos }) => {
       )}
       {phone && (
         <div className={`${commonClasses}`}>
-          <Subtitle text="Phone" />
+          <Subtitle text="GSM Belgique" />
           <Link className=" text-gray-700 underline" href={`tel:${phone}`}>
             {phone}
           </Link>
@@ -38,7 +37,7 @@ const ContactForm = ({ infos }) => {
       )}
       {phone2 && (
         <div className={`${commonClasses}`}>
-          <Subtitle text="Phone 2" />
+          <Subtitle text="GSM Français" />
           <Link className=" text-gray-700 underline" href={`tel:${phone2}`}>
             {phone2}
           </Link>
