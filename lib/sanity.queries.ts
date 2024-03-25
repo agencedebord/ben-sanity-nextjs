@@ -64,6 +64,7 @@ export const cvQuery = groq`*[_type == "page" && title == "CV"]{
   }
 }`
 export const allPosts = groq`*[_type == "post"]`
+export const allPages = groq`*[_type == "page"]`
 
 export const settingsQuery = groq`*[_type == "settings"][0]{
     "file": PDF_file.asset->url,
@@ -88,7 +89,7 @@ export const postAndMoreStoriesQuery = groq`
 }`
 
 export const postSlugsQuery = groq`
-*[_type == "post" && defined(slug)][].slug
+*[_type == "page" && defined(slug)][].slug
 `
 export const postCategoriesQuery = groq`*[_type == "post_categories"]`
 
@@ -113,6 +114,16 @@ export interface Author {
   picture?: any
 }
 
+export interface Page {
+  slug: {
+    current: string
+    _type: string
+  }
+  title?: string
+  meta_description?: string
+  meta_title?: string
+  content?: any
+}
 export interface Post {
   _id: string
   title?: string
