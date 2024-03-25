@@ -1,6 +1,4 @@
-import AuthorAvatar from 'components/AuthorAvatar'
 import CoverImage from 'components/CoverImage'
-import Date from 'components/PostDate'
 import type { Post } from 'lib/sanity.queries'
 import Link from 'next/link'
 
@@ -22,7 +20,7 @@ export default function HeroPost(
           post_categories={post_categories}
         />
       </div>
-      <div className="mx-auto xl:max-w-screen-2xl">
+      <div className="mx-auto px-5 xl:max-w-screen-2xl">
         <h3 className="mb-8 text-3xl font-bold leading-tight">
           <Link
             href={`/projects/${post_categories}/${slug}`}
