@@ -3,6 +3,8 @@ import CoverImage from 'components/CoverImage'
 import Date from 'components/PostDate'
 import type { Post } from 'lib/sanity.queries'
 import Link from 'next/link'
+import { useInView } from 'framer-motion'
+import { useRef } from 'react'
 
 export default function PostPreview({
   title,
@@ -11,9 +13,20 @@ export default function PostPreview({
   author,
   slug,
   post_categories,
+  index,
 }: Omit<Post, '_id'>) {
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true })
   return (
-    <div className="postPreview flex h-auto flex-col">
+    <div
+      className="postPreview flex h-auto flex-col"
+      style={{
+        transform: isInView ? 'translateY(0px)' : 'translateY(200px)',
+        opacity: isInView ? 1 : 0,
+        transition: 'all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1) .2s',
+      }}
+      ref={ref}
+    >
       <div className="mb-1">
         <CoverImage
           slug={slug}

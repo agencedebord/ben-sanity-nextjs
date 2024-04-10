@@ -127,6 +127,7 @@ export interface Page {
 export interface Post {
   _id: string
   title?: string
+  index?: number
   meta_description?: string
   meta_title?: string
   coverImage?: any

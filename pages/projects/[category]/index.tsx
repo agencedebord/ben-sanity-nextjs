@@ -6,6 +6,7 @@ import IndexPageHead from 'components/IndexPageHead'
 import MoreStories from 'components/MoreStories'
 import PostPage from 'components/PostPage'
 import PreviewPostPage from 'components/PreviewPostPage'
+import { SoftEaseIn } from 'components/animations/SoftEaseIn'
 import { readToken } from 'lib/sanity.api'
 import {
   getAllPosts,
@@ -39,9 +40,9 @@ export default function AllProjectCategoriesRoute(props) {
       <Layout preview={false} loading={false}>
         <Container>
           <BlogHeader settings={settings} level={2} menuItems={menu} />
-          <h2 className="mt-2 mb-10 font-bold text-4xl">
-            {category}
-          </h2>
+          <SoftEaseIn>
+            <h2 className="mt-32 mb-10 font-bold text-4xl">{category}</h2>
+          </SoftEaseIn>
           {posts?.length > 0 && <MoreStories posts={posts} />}
           <Footer menuItems={footerMenu} settings={settings} />
         </Container>
@@ -55,7 +56,7 @@ export async function getStaticProps({ params }) {
   const [settings, menu, footerMenu] = await Promise.all([
     getSettings(client),
     getMenu(client),
-    getFooterMenu(client)
+    getFooterMenu(client),
   ])
   const posts = await getAllPosts(client)
   const postsInSameCategory = posts.filter(

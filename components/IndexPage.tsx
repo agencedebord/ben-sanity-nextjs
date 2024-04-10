@@ -4,11 +4,9 @@ import Layout from 'components/BlogLayout'
 import HeroPost from 'components/HeroPost'
 import IndexPageHead from 'components/IndexPageHead'
 import MoreStories from 'components/MoreStories'
-import IntroTemplate from 'intro-template'
-import { description } from 'lib/demo.data'
 import type { Menu, Post, Settings } from 'lib/sanity.queries'
-
 import { Footer } from './Footer'
+import { SoftEaseIn } from './animations/SoftEaseIn'
 
 export interface IndexPageProps {
   preview?: boolean
@@ -30,14 +28,16 @@ export default function IndexPage(props: IndexPageProps) {
       <Layout preview={preview} loading={loading}>
         <BlogHeader settings={settings} level={1} menuItems={menu} />
         {heroPost && (
-          <HeroPost
-            title={heroPost.title}
-            coverImage={heroPost.coverImage}
-            date={heroPost.date}
-            author={heroPost.author}
-            slug={heroPost.slug}
-            post_categories={heroPost.post_categories}
-          />
+          <SoftEaseIn>
+            <HeroPost
+              title={heroPost.title}
+              coverImage={heroPost.coverImage}
+              date={heroPost.date}
+              author={heroPost.author}
+              slug={heroPost.slug}
+              post_categories={heroPost.post_categories}
+            />
+          </SoftEaseIn>
         )}
         <Container>
           {morePosts.length > 0 && <MoreStories posts={morePosts} />}

@@ -11,6 +11,7 @@ import type { Menu, Post, Settings } from 'lib/sanity.queries'
 import { notFound } from 'next/navigation'
 
 import { Footer } from './Footer'
+import { SoftEaseIn } from './animations/SoftEaseIn'
 
 export interface PostPageProps {
   preview?: boolean
@@ -42,7 +43,6 @@ export default function PostPage(props: PostPageProps) {
     notFound()
   }
 
-
   return (
     <>
       <PostPageHead settings={settings} post={post} />
@@ -54,14 +54,17 @@ export default function PostPage(props: PostPageProps) {
           ) : (
             <>
               <article className="mt-28">
-                <PostHeader
-                  title={post.title}
-                  coverImage={post.coverImage}
-                  post_categories={post.post_categories}
-                  date={post.date}
-                  author={post.author}
-                  gallery={post.gallery}
-                />
+                <SoftEaseIn>
+                  <PostHeader
+                    title={post.title}
+                    coverImage={post.coverImage}
+                    post_categories={post.post_categories}
+                    date={post.date}
+                    author={post.author}
+                    gallery={post.gallery}
+                  />
+                </SoftEaseIn>
+
                 <PostBody
                   content={post.content}
                   production={post.production}
