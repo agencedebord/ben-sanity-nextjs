@@ -11,7 +11,7 @@ const ContactForm = ({ infos }) => {
         <div className={`${commonClasses}`}>
           <Subtitle text="Address" />
           <Link
-            className=" text-gray-700 underline"
+            className="text-gray-700 underline"
             href={`https://www.google.fr/maps/place/Chau.+de+Bruxelles+416,+1190+Forest,+Belgique/@50.8224507,4.3296809,17z/data=!3m1!4b1!4m6!3m5!1s0x47c3c4472c59ce13:0x7221596c83e04ad7!8m2!3d50.8224507!4d4.3322558!16s%2Fg%2F11gfmmjv5f?entry=ttu`}
             target="_blank"
           >
@@ -22,7 +22,7 @@ const ContactForm = ({ infos }) => {
       {email && (
         <div className={`${commonClasses}`}>
           <Subtitle text="Email" />
-          <Link className=" text-gray-700 underline" href={`mailto:${email}`}>
+          <Link className="text-gray-700 underline" href={`mailto:${email}`}>
             {email}
           </Link>
         </div>
@@ -30,7 +30,7 @@ const ContactForm = ({ infos }) => {
       {phone && (
         <div className={`${commonClasses}`}>
           <Subtitle text="GSM Belgique" />
-          <Link className=" text-gray-700 underline" href={`tel:${phone}`}>
+          <Link className="text-gray-700 underline" href={`tel:${phone}`}>
             {phone}
           </Link>
         </div>
@@ -38,7 +38,7 @@ const ContactForm = ({ infos }) => {
       {phone2 && (
         <div className={`${commonClasses}`}>
           <Subtitle text="GSM Français" />
-          <Link className=" text-gray-700 underline" href={`tel:${phone2}`}>
+          <Link className="text-gray-700 underline" href={`tel:${phone2}`}>
             {phone2}
           </Link>
         </div>
@@ -46,7 +46,11 @@ const ContactForm = ({ infos }) => {
       {vimeo_url && (
         <div className={`${commonClasses}`}>
           <Subtitle text="Vimeo" />
-          <Link className="text-blue-600 underline" href={vimeo_url}>
+          <Link
+            target="_blank"
+            className="text-blue-600 underline"
+            href={vimeo_url}
+          >
             {vimeo_url}
           </Link>
         </div>
@@ -54,7 +58,7 @@ const ContactForm = ({ infos }) => {
       {imbd && (
         <div className={`${commonClasses}`}>
           <Subtitle text="IMBD" />
-          <Link className="text-blue-600 underline" href={imbd}>
+          <Link target="_blank" className="text-blue-600 underline" href={imbd}>
             {imbd}
           </Link>
         </div>
