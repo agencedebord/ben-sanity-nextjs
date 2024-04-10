@@ -1,6 +1,7 @@
 import AuthorAvatar from './AuthorAvatar'
 import { PortableText } from '@portabletext/react'
 import { Subtitle } from './Subtitle'
+import { SoftEaseIn } from './animations/SoftEaseIn'
 
 export default function PostInfos({
   director,
@@ -16,61 +17,75 @@ export default function PostInfos({
   return (
     <>
       {displayInfo(urlEmbed) && (
-        <div className={`${commonClasses} mt-4`}>
-          <div className="flex flex-col">
-            <div className="mt-4 w-full">
-              <iframe
-                src={urlEmbed}
-                width="100%"
-                height="600"
-                frameBorder="0"
-                allowFullScreen
-              ></iframe>
+        <SoftEaseIn>
+          <div className={`${commonClasses} mt-4`}>
+            <div className="flex flex-col">
+              <div className="mt-4 w-full">
+                <iframe
+                  src={urlEmbed}
+                  width="100%"
+                  height="600"
+                  frameBorder="0"
+                  allowFullScreen
+                ></iframe>
+              </div>
             </div>
           </div>
-        </div>
+        </SoftEaseIn>
       )}
       {displayInfo(generalInformations) && (
-        <div className={`${commonClasses}`}>
-          <Subtitle text="General informations" />
-          <PortableText value={generalInformations} />
-        </div>
+        <SoftEaseIn>
+          <div className={`${commonClasses}`}>
+            <Subtitle text="General informations" />
+            <PortableText value={generalInformations} />
+          </div>
+        </SoftEaseIn>
       )}
       {displayInfo(synopsis) && (
-        <div className={`mt-4 ${commonClasses}`}>
-          <Subtitle text="Synopsis" />
-          <p>{synopsis}</p>
-        </div>
+        <SoftEaseIn>
+          <div className={`mt-4 ${commonClasses}`}>
+            <Subtitle text="Synopsis" />
+            <p>{synopsis}</p>
+          </div>
+        </SoftEaseIn>
       )}
 
       <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
         {displayInfo(director?.name) && (
-          <div className={`${commonClasses}`}>
-            <Subtitle text="Director" />
-            {director ? (
-              <AuthorAvatar name={director.name} picture={director.picture} />
-            ) : (
-              '/'
-            )}
-          </div>
+          <SoftEaseIn>
+            <div className={`${commonClasses}`}>
+              <Subtitle text="Director" />
+              {director ? (
+                <AuthorAvatar name={director.name} picture={director.picture} />
+              ) : (
+                '/'
+              )}
+            </div>
+          </SoftEaseIn>
         )}
         {displayInfo(interpretation) && (
-          <div className={`${commonClasses}`}>
-            <Subtitle text="Cast" />
-            <p>{interpretation}</p>
-          </div>
+          <SoftEaseIn>
+            <div className={`${commonClasses}`}>
+              <Subtitle text="Cast" />
+              <p>{interpretation}</p>
+            </div>
+          </SoftEaseIn>
         )}
         {displayInfo(prix) && (
-          <div className={`${commonClasses}`}>
-            <Subtitle text="Festivals and awards" />
-            <p>{prix}</p>
-          </div>
+          <SoftEaseIn>
+            <div className={`${commonClasses}`}>
+              <Subtitle text="Festivals and awards" />
+              <p>{prix}</p>
+            </div>
+          </SoftEaseIn>
         )}
         {displayInfo(production) && (
-          <div className={`${commonClasses}`}>
-            <Subtitle text="Production company" />
-            <p>{production}</p>
-          </div>
+          <SoftEaseIn>
+            <div className={`${commonClasses}`}>
+              <Subtitle text="Production company" />
+              <p>{production}</p>
+            </div>
+          </SoftEaseIn>
         )}
       </div>
     </>

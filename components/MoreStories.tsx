@@ -5,7 +5,7 @@ export default function MoreStories({ posts }: { posts: Post[] }) {
   return (
     <section>
       <div className="mb-32 columns-1 md:columns-2 gap-10">
-        {posts.map((post) => (
+        {posts.map((post, index: number) => (
           <PostPreview
             key={post._id}
             title={post.title}
@@ -14,6 +14,7 @@ export default function MoreStories({ posts }: { posts: Post[] }) {
             author={post.author}
             slug={post.slug}
             post_categories={post.post_categories}
+            index={index}
           />
         ))}
       </div>
