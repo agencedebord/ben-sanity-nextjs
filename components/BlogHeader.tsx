@@ -1,8 +1,9 @@
 import { PortableText } from '@portabletext/react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 
+import { useInView } from 'framer-motion'
 import styles from './BlogHeader.module.css'
 
 export default function BlogHeader({
@@ -15,34 +16,43 @@ export default function BlogHeader({
   menuItems
 }) {
   const Navigation = () => {
+    const ref = useRef(null)
+    const isInView = useInView(ref, { once: true })
+
     return (
       <>
-        <div className="group relative">
-          <div className="-mx-3 block  px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">
-            Projects
-          </div>
-          <div className="invisible absolute group-hover:visible bg-white p-4 py-0 -left-3  border-t border-gray-200">
-            {menuItems[0]['mainNav']?.map((item) => (
-              <Link
-                href={`/projects/${item.name}`}
-                key={item._id}
-                className="-mx-3 block px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50 border-b  border-gray-200"
-              >
-                {item.name.charAt(0).toUpperCase() + item.name.slice(1)}
-              </Link>
-            ))}
-          </div>
+        <div className="group relative flex flex-col gap-x-12 lg:flex-row">
+          {menuItems[0]['mainNav']?.map((item, index: number) => (
+            <Link
+              href={`/projects/${item.name}`}
+              key={item._id}
+              style={{
+                opacity: isInView ? 1 : 0,
+                transition: `all 0.9s linear ${1 + index * 0.2}s`,
+              }}
+              ref={ref}
+              className="-mx-3 block cursor-pointer px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+            >
+              {item.name.charAt(0).toUpperCase() + item.name.slice(1)}
+            </Link>
+          ))}
         </div>
-        {menuItems[0]['pageNav']?.map((item) => (
+
+        {menuItems[0]['pageNav']?.map((item, index: number) => (
           <Link
             href={`${
               item.slug?.current === 'cv'
-                ? '/CV_MOREL_Benjamin.pdf'
+                ? item?.file
                 : '/' + item.slug?.current
             }`}
+            style={{
+              opacity: isInView ? 1 : 0,
+              transition: `all 0.9s linear ${1.6 + index * 0.2}s`,
+            }}
+            ref={ref}
             key={item._id}
             target={item.slug?.current === 'cv' ? '_blank' : '_self'}
-            className="-mx-3 block  px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+            className="-mx-3 block  cursor-pointer px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
           >
             {item.title}
           </Link>
@@ -52,17 +62,26 @@ export default function BlogHeader({
   }
 
   const HeaderComponent = () => {
+    const ref = useRef(null)
+    const isInView = useInView(ref, { once: true })
     return (
-      <header className="fixed top-0 left-1/2 -translate-x-1/2 z-20 p-2 xl:max-w-screen-2xl mx-auto px-5 bg-white min-w-full">
+      <header
+        style={{
+          opacity: isInView ? 1 : 0,
+          transition: 'all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1) 1s',
+        }}
+        ref={ref}
+        className="fixed left-1/2 top-0 z-20 mx-auto min-w-full -translate-x-1/2 bg-white p-2 px-5 xl:max-w-screen-2xl"
+      >
         <nav
-          className="flex items-center justify-between w-full"
+          className="flex w-full items-center justify-between"
           aria-label="Global"
         >
           <div className="flex lg:flex-1">
             <Link href="/" className="">
               <span className="sr-only">{settings.site_title}</span>
               <div className="relative flex flex-col justify-center">
-                <h1 className="relativ z-10 text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tighter leading-tight md:leading-none">
+                <h1 className="relativ z-10 text-2xl font-extrabold leading-tight tracking-tighter md:text-3xl md:leading-none lg:text-4xl">
                   {settings.site_title}
                 </h1>
                 <h2 className="uppercase tracking-widest text-gray-500">
@@ -101,12 +120,12 @@ export default function BlogHeader({
         {isOpen && (
           <div className="lg:hidden" role="dialog" aria-modal="true">
             <div className="fixed inset-0 z-10"></div>
-            <div className="fixed top-0 right-0 z-10 w-screen h-screen overflow-y-auto bg-white px-6 py-6 sm:ring-1 sm:ring-gray-900/10">
+            <div className="fixed right-0 top-0 z-10 h-screen w-screen overflow-y-auto bg-white px-6 py-6 sm:ring-1 sm:ring-gray-900/10">
               <div className="flex items-center justify-between">
                 <Link href="/" className="-m-1.5 p-1.5">
                   <span className="sr-only">Benjamin Morel</span>
                   <div className="relative flex flex-col justify-center">
-                    <h1 className="relativ z-10 text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tighter leading-tight md:leading-none">
+                    <h1 className="relativ z-10 text-2xl font-extrabold leading-tight tracking-tighter md:text-3xl md:leading-none lg:text-4xl">
                       Benjamin Morel
                     </h1>
                     <h2 className="uppercase tracking-widest text-gray-500">
