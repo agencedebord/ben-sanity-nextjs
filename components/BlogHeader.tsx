@@ -42,7 +42,7 @@ export default function BlogHeader({
           <Link
             href={`${
               item.slug?.current === 'cv'
-                ? item?.file
+                ? '/CV_MOREL_Benjamin.pdf'
                 : '/' + item.slug?.current
             }`}
             style={{
