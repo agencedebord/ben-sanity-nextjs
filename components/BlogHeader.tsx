@@ -16,9 +16,6 @@ export default function BlogHeader({
   menuItems
 }) {
   const Navigation = () => {
-    const ref = useRef(null)
-    const isInView = useInView(ref, { once: true })
-
     return (
       <>
         <div className="group relative flex flex-col gap-x-12 lg:flex-row">
@@ -26,11 +23,6 @@ export default function BlogHeader({
             <Link
               href={`/projects/${item.name}`}
               key={item._id}
-              style={{
-                opacity: isInView ? 1 : 0,
-                transition: `all 0.9s linear ${1 + index * 0.2}s`,
-              }}
-              ref={ref}
               className="-mx-3 block cursor-pointer px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
             >
               {item.name.charAt(0).toUpperCase() + item.name.slice(1)}
@@ -45,11 +37,6 @@ export default function BlogHeader({
                 ? '/CV_MOREL_Benjamin.pdf'
                 : '/' + item.slug?.current
             }`}
-            style={{
-              opacity: isInView ? 1 : 0,
-              transition: `all 0.9s linear ${1.6 + index * 0.2}s`,
-            }}
-            ref={ref}
             key={item._id}
             target={item.slug?.current === 'cv' ? '_blank' : '_self'}
             className="-mx-3 block  cursor-pointer px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
@@ -62,17 +49,8 @@ export default function BlogHeader({
   }
 
   const HeaderComponent = () => {
-    const ref = useRef(null)
-    const isInView = useInView(ref, { once: true })
     return (
-      <header
-        style={{
-          opacity: isInView ? 1 : 0,
-          transition: 'all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1) 1s',
-        }}
-        ref={ref}
-        className="fixed left-1/2 top-0 z-20 mx-auto min-w-full -translate-x-1/2 bg-white p-2 px-5 xl:max-w-screen-2xl"
-      >
+      <header className="fixed left-1/2 top-0 z-20 mx-auto min-w-full -translate-x-1/2 bg-white p-2 px-5 xl:max-w-screen-2xl">
         <nav
           className="flex w-full items-center justify-between"
           aria-label="Global"
