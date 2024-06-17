@@ -51,9 +51,7 @@ export default function IndexPage(props: Props) {
           {pageInfos.title === 'Legal notice' && legalNoticeContent && (
             <LegalNoticeComponent contents={legalNoticeContent[0]?.content} />
           )}
-          {pageInfos.title === 'Biographie' && (
-            <PageComponent pageInfos={pageInfos} />
-          )}
+          {pageInfos.title === 'Bio' && <PageComponent pageInfos={pageInfos} />}
           {pageInfos.title === 'CV' && cv[0].cv && <CVList data={cv[0].cv} />}
           <Footer menuItems={footerMenu} settings={settings} />
         </Container>
