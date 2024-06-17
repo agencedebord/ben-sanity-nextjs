@@ -66,7 +66,7 @@ const ContactForm = ({ infos }) => {
       {file && (
         <div className={`${commonClasses}`}>
           <Subtitle text="CV" />
-          <Link className="text-blue-600 underline" href={file}>
+          <Link className="text-blue-600 underline" href={file} target="_blank">
             Télécharger le CV
           </Link>
         </div>
