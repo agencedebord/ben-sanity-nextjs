@@ -19,7 +19,7 @@ export default function PostPreview({
   const isInView = useInView(ref, { once: true })
   return (
     <div
-      className="postPreview flex h-auto flex-col"
+      className="postPreview flex flex-col w-full"
       style={{
         transform: isInView ? 'translateY(0px)' : 'translateY(200px)',
         opacity: isInView ? 1 : 0,
