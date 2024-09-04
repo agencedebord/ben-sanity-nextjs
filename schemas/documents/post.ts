@@ -1,4 +1,4 @@
-import { PlayIcon } from "@sanity/icons";
+import { PlayIcon } from '@sanity/icons'
 
 export const post = {
   name: 'post',
@@ -112,6 +112,14 @@ export const post = {
       name: 'meta_description',
       title: 'Meta description',
       type: 'string',
+    },
+  ],
+  orderings: [
+    {
+      title: 'Date',
+      name: 'date',
+      by: [{ field: 'date', direction: 'desc' }],
+      default: true,
     },
   ],
 }
