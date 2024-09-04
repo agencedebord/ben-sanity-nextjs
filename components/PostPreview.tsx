@@ -36,7 +36,7 @@ export default function PostPreview({
         />
       </div>
       <div className="flex items-center justify-between">
-        <h3 className="mb-7 text-2xl font-bold leading-snug">
+        <h3 className="mb-7 font-bold leading-snug">
           <Link
             href={`/projects/${post_categories}/${slug}`}
             className="hover:underline"

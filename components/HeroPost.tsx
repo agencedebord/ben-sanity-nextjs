@@ -21,7 +21,7 @@ export default function HeroPost(
         />
       </div>
       <div className="mx-auto px-5 xl:max-w-screen-2xl">
-        <h3 className="mb-8 text-3xl font-bold leading-tight">
+        <h3 className="mb-8 font-bold leading-tight">
           <Link
             href={`/projects/${post_categories}/${slug}`}
             className="hover:underline"
