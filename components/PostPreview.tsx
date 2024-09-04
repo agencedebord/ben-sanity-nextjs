@@ -19,7 +19,7 @@ export default function PostPreview({
   const isInView = useInView(ref, { once: true })
   return (
     <div
-      className="postPreview flex flex-col w-full break-inside-avoid"
+      className="w-full"
       style={{
         opacity: isInView ? 1 : 0,
         transition: 'all 0.9s',
