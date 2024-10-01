@@ -45,7 +45,7 @@ export default function PostInfos({
         <SoftEaseIn>
           <div className={`mt-4 ${commonClasses}`}>
             <Subtitle text="Synopsis" />
-            <p>{synopsis}</p>
+            <div className="whitespace-pre-wrap">{synopsis}</div>
           </div>
         </SoftEaseIn>
       )}
