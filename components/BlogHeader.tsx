@@ -1,10 +1,5 @@
-import { PortableText } from '@portabletext/react'
-import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useState, useRef } from 'react'
-
-import { useInView } from 'framer-motion'
-import styles from './BlogHeader.module.css'
+import { useState } from 'react'
 
 export default function BlogHeader({
   settings,
@@ -15,6 +10,7 @@ export default function BlogHeader({
   level: 1 | 2
   menuItems
 }) {
+  console.log(menuItems[0]['pageNav'])
   const Navigation = () => {
     return (
       <>
@@ -34,7 +30,7 @@ export default function BlogHeader({
           <Link
             href={`${
               item.slug?.current === 'cv'
-                ? '/CV_MOREL_Benjamin.pdf'
+                ? item?.file
                 : '/' + item.slug?.current
             }`}
             key={item._id}
