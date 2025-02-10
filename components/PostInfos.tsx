@@ -13,7 +13,8 @@ export default function PostInfos({
   generalInformations,
 }) {
   const commonClasses = 'bg-slate-50 rounded-lg p-4'
-  const displayInfo = (info: string) => (info?.length > 1 ? true : false)
+  const displayInfo = (info: string) => (info?.length >= 1 ? true : false)
+
   return (
     <>
       {displayInfo(urlEmbed) && (
