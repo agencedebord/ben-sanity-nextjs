@@ -10,7 +10,6 @@ export default function BlogHeader({
   level: 1 | 2
   menuItems
 }) {
-  console.log(menuItems[0]['pageNav'])
   const Navigation = () => {
     return (
       <>

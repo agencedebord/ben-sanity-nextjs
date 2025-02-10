@@ -2,7 +2,7 @@ import { EmblaCarouselType, EmblaOptionsType } from 'embla-carousel'
 import Image from 'next/image'
 import React, { FC, ReactNode, Ref, useEffect, useState } from 'react'
 
-type CustomSLiderProps = {
+type CustomSliderProps = {
   children: ReactNode
   emblaRef: Ref<HTMLDivElement>
   emblaApi: EmblaCarouselType
@@ -13,7 +13,7 @@ type CustomSLiderProps = {
   buttonsPositionsClasses?: string
   options?: EmblaOptionsType
 }
-export const CustomSLider: FC<CustomSLiderProps> = ({
+export const CustomSlider: FC<CustomSliderProps> = ({
   children,
   emblaRef,
   enableButtons = true,
