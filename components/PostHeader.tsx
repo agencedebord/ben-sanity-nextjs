@@ -20,7 +20,7 @@ export default function PostHeader(
 ) {
   const { title, coverImage, date, author, slug, gallery, post_categories } =
     props
-  
+
   const galleryImages = gallery?.images
     ? [coverImage, ...gallery?.images]
     : [coverImage]
@@ -28,7 +28,7 @@ export default function PostHeader(
     <>
       <PostTitle>{title}</PostTitle>
       <div className="grid gap-10">
-        <div className="gallery grid md:grid-cols-3 grid-cols-2 gap-10">
+        <div className="gallery grid md:grid-cols-3 gap-10">
           {galleryImages &&
             galleryImages.map((image, index) => (
               <div
@@ -36,7 +36,7 @@ export default function PostHeader(
                 className={
                   index === 0
                     ? 'row-start-1 row-end-4 col-start-1 col-end-4 min-w-full'
-                    : ' row-auto col-auto'
+                    : 'md:row-auto md:col-auto row-span-3 col-span-3'
                 }
               >
                 <CoverImage

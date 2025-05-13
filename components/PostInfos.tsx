@@ -26,6 +26,7 @@ export default function PostInfos({
                   src={urlEmbed}
                   width="100%"
                   height="600"
+                  className="lg:h-[600px] h-[180px]"
                   frameBorder="0"
                   allowFullScreen
                 ></iframe>
